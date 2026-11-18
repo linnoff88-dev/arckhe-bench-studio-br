@@ -1,0 +1,991 @@
+{
+  "_meta": {
+    "provider": "kie",
+    "generated_at": "2026-08-19T00:59:11.406Z",
+    "source": "OpenAPI de cada pagina da doc (docs.kie.ai/<caminho>.md)",
+    "regenerate": "node server/providers/kie_sync.mjs",
+    "lista_curada": "existe listagem em /api/v1/playground/model-paths (241 ids), mas ela nao traz lane, params nem campos de imagem — por isso os CAMINHOS da doc continuam curados a mao em CATALOGO, e o resto e derivado do OpenAPI de cada pagina",
+    "preco": "quando o kie publica (9 dos 99 grupos em playground/pagePlaygroundGroup) o valor entra como publicado; senao e estimativa local. A taxa credito->dolar (US$ 0,005) sai dos pares publicados e bate nos nove, entao o consumo MEDIDO em creditos vira dolar sem chute",
+    "validacao": "cada id e conferido com createTask de input vazio, que erra por CAMPO quando o modelo existe e por MODELO quando nao existe — sem enfileirar tarefa nem gastar credito",
+    "auditoria_2026_08_18": "nano-banana-pro/edit e veo3_fast estavam registrados e NAO existem em /jobs/createTask; o Veo tem API propria (POST /api/v1/veo/generate), fora do alcance deste adapter"
+  },
+  "models": [
+    {
+      "id": "kie/z-image",
+      "provider": "kie",
+      "kind": "image",
+      "lane": "t2i",
+      "label": "Z-Image · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "t2i",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/z-image/z-image",
+      "image_input": null,
+      "image_inputs": [],
+      "media_inputs": [],
+      "accepts_image": null,
+      "image_param": null,
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "aspect_ratio": {
+          "name": "aspect_ratio",
+          "type": "string",
+          "enum": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16"
+          ],
+          "default": "1:1"
+        },
+        "nsfw_checker": {
+          "name": "nsfw_checker",
+          "type": "string"
+        }
+      },
+      "pricing": {
+        "usd": 0.004,
+        "credits": 0.8,
+        "unit": "imagem",
+        "source": "publicado pelo kie (playground/pagePlaygroundGroup)",
+        "confidence": "published"
+      }
+    },
+    {
+      "id": "kie/nano-banana-2",
+      "provider": "kie",
+      "kind": "image",
+      "lane": "t2i",
+      "label": "Nano Banana 2 · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "t2i",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/google/nanobanana2",
+      "image_input": {
+        "name": "image_input",
+        "arity": "multiple",
+        "required": true
+      },
+      "image_inputs": [
+        "image_input"
+      ],
+      "media_inputs": [
+        {
+          "name": "image_input",
+          "type": "array",
+          "title": "Imagens de referência",
+          "description": "Imagens de referência (URL pública).",
+          "modality": "image",
+          "role": "source",
+          "arity": "multiple",
+          "required": true,
+          "limits": {
+            "max_items": 14
+          }
+        }
+      ],
+      "accepts_image": "multiple",
+      "image_param": "image_input",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "aspect_ratio": {
+          "name": "aspect_ratio",
+          "type": "string",
+          "enum": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "1:4",
+            "4:1",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "1:8",
+            "8:1",
+            "9:16",
+            "16:9",
+            "21:9",
+            "auto"
+          ],
+          "default": "auto"
+        },
+        "resolution": {
+          "name": "resolution",
+          "type": "string",
+          "description": "Resolution of the generated image",
+          "enum": [
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "default": "1K"
+        },
+        "output_format": {
+          "name": "output_format",
+          "type": "string",
+          "description": "Format of the output image",
+          "enum": [
+            "png",
+            "jpg"
+          ],
+          "default": "jpg"
+        }
+      },
+      "pricing": {
+        "usd": 0.05,
+        "credits": 10,
+        "unit": "geração",
+        "source": "estimativa local; o kie publica preço só de 9 dos 99 grupos",
+        "confidence": "estimated"
+      }
+    },
+    {
+      "id": "kie/nano-banana-pro",
+      "provider": "kie",
+      "kind": "image",
+      "lane": "i2i",
+      "label": "Nano Banana Pro · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2i",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/google/pro-image-to-image",
+      "image_input": {
+        "name": "image_input",
+        "arity": "multiple",
+        "required": true
+      },
+      "image_inputs": [
+        "image_input"
+      ],
+      "media_inputs": [
+        {
+          "name": "image_input",
+          "type": "array",
+          "title": "Imagens de referência",
+          "description": "Imagens de referência (URL pública).",
+          "modality": "image",
+          "role": "source",
+          "arity": "multiple",
+          "required": true,
+          "limits": {
+            "max_items": 8
+          }
+        }
+      ],
+      "accepts_image": "multiple",
+      "image_param": "image_input",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "aspect_ratio": {
+          "name": "aspect_ratio",
+          "type": "string",
+          "description": "Aspect ratio of the generated image",
+          "enum": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9",
+            "auto"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "name": "resolution",
+          "type": "string",
+          "description": "Resolution of the generated image",
+          "enum": [
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "default": "1K"
+        },
+        "output_format": {
+          "name": "output_format",
+          "type": "string",
+          "description": "Format of the output image",
+          "enum": [
+            "png",
+            "jpg"
+          ],
+          "default": "png"
+        }
+      },
+      "pricing": {
+        "usd": 0.09,
+        "credits": 18,
+        "unit": "imagem",
+        "source": "publicado pelo kie (playground/pagePlaygroundGroup)",
+        "confidence": "published"
+      }
+    },
+    {
+      "id": "kie/google/nano-banana-edit",
+      "provider": "kie",
+      "kind": "image",
+      "lane": "i2i",
+      "label": "Nano Banana edit · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2i",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/google/nano-banana-edit",
+      "image_input": {
+        "name": "image_urls",
+        "arity": "multiple",
+        "required": true
+      },
+      "image_inputs": [
+        "image_urls"
+      ],
+      "media_inputs": [
+        {
+          "name": "image_urls",
+          "type": "array",
+          "title": "Imagens de referência",
+          "description": "Imagens de referência (URL pública).",
+          "modality": "image",
+          "role": "source",
+          "arity": "multiple",
+          "required": true,
+          "limits": {
+            "max_items": 10
+          }
+        }
+      ],
+      "accepts_image": "multiple",
+      "image_param": "image_urls",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "output_format": {
+          "name": "output_format",
+          "type": "string",
+          "description": "Output format for the images",
+          "enum": [
+            "png",
+            "jpeg"
+          ],
+          "default": "png"
+        },
+        "aspect_ratio": {
+          "name": "aspect_ratio",
+          "type": "string",
+          "description": "Radio description",
+          "enum": [
+            "1:1",
+            "9:16",
+            "16:9",
+            "3:4",
+            "4:3",
+            "3:2",
+            "2:3",
+            "5:4",
+            "4:5",
+            "21:9",
+            "auto"
+          ],
+          "default": "1:1"
+        },
+        "image_size": {
+          "name": "image_size",
+          "type": "string",
+          "enum": [
+            "1:1",
+            "9:16",
+            "16:9",
+            "3:4",
+            "4:3",
+            "3:2",
+            "2:3",
+            "5:4",
+            "4:5",
+            "21:9",
+            "auto"
+          ],
+          "default": "1:1"
+        }
+      },
+      "pricing": {
+        "usd": 0.02,
+        "credits": 4,
+        "unit": "geração",
+        "source": "estimativa local; o kie publica preço só de 9 dos 99 grupos",
+        "confidence": "estimated"
+      }
+    },
+    {
+      "id": "kie/seedream/5-pro-image-to-image",
+      "provider": "kie",
+      "kind": "image",
+      "lane": "i2i",
+      "label": "Seedream 5 Pro edit · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2i",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/seedream/5-pro-image-to-image",
+      "image_input": {
+        "name": "image_urls",
+        "arity": "multiple",
+        "required": true
+      },
+      "image_inputs": [
+        "image_urls"
+      ],
+      "media_inputs": [
+        {
+          "name": "image_urls",
+          "type": "array",
+          "title": "Imagens de referência",
+          "description": "Imagens de referência (URL pública).",
+          "modality": "image",
+          "role": "source",
+          "arity": "multiple",
+          "required": true,
+          "limits": {
+            "max_items": 10
+          }
+        }
+      ],
+      "accepts_image": "multiple",
+      "image_param": "image_urls",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "aspect_ratio": {
+          "name": "aspect_ratio",
+          "type": "string",
+          "enum": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "2:3",
+            "3:2",
+            "21:9"
+          ],
+          "default": "1:1"
+        },
+        "quality": {
+          "name": "quality",
+          "type": "string",
+          "description": "Basic outputs 1K images, while High outputs 2K images.",
+          "enum": [
+            "basic",
+            "high"
+          ],
+          "default": "basic"
+        },
+        "output_format": {
+          "name": "output_format",
+          "type": "string",
+          "enum": [
+            "png",
+            "jpeg",
+            "value: png"
+          ],
+          "default": "png"
+        },
+        "nsfw_checker": {
+          "name": "nsfw_checker",
+          "type": "string"
+        }
+      },
+      "pricing": {
+        "usd": 0.03,
+        "credits": 6,
+        "unit": "geração",
+        "source": "estimativa local; o kie publica preço só de 9 dos 99 grupos",
+        "confidence": "estimated"
+      }
+    },
+    {
+      "id": "kie/flux-2/flex-image-to-image",
+      "provider": "kie",
+      "kind": "image",
+      "lane": "i2i",
+      "label": "FLUX.2 flex edit · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2i",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/flux2/flex-image-to-image",
+      "image_input": {
+        "name": "input_urls",
+        "arity": "multiple",
+        "required": true
+      },
+      "image_inputs": [
+        "input_urls"
+      ],
+      "media_inputs": [
+        {
+          "name": "input_urls",
+          "type": "array",
+          "title": "Imagens de referência",
+          "description": "Imagens de referência (URL pública).",
+          "modality": "image",
+          "role": "source",
+          "arity": "multiple",
+          "required": true,
+          "limits": {
+            "max_items": 8
+          }
+        }
+      ],
+      "accepts_image": "multiple",
+      "image_param": "input_urls",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "aspect_ratio": {
+          "name": "aspect_ratio",
+          "type": "string",
+          "enum": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "auto"
+          ],
+          "default": "1:1"
+        },
+        "resolution": {
+          "name": "resolution",
+          "type": "string",
+          "description": "Output image resolution.",
+          "enum": [
+            "1K",
+            "2K"
+          ],
+          "default": "1K"
+        },
+        "nsfw_checker": {
+          "name": "nsfw_checker",
+          "type": "string"
+        }
+      },
+      "pricing": {
+        "usd": 0.025,
+        "credits": 5,
+        "unit": "imagem",
+        "source": "publicado pelo kie (playground/pagePlaygroundGroup)",
+        "confidence": "published"
+      }
+    },
+    {
+      "id": "kie/wan/2-7-image-to-video",
+      "provider": "kie",
+      "kind": "video",
+      "lane": "i2v",
+      "label": "Wan 2.7 i2v · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2v",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/wan/2-7-image-to-video",
+      "image_input": {
+        "name": "first_frame_url",
+        "arity": "single",
+        "required": true
+      },
+      "image_inputs": [
+        "first_frame_url",
+        "last_frame_url"
+      ],
+      "media_inputs": [
+        {
+          "name": "first_frame_url",
+          "type": "string",
+          "title": "Quadro inicial",
+          "description": "First frame image URL.",
+          "modality": "image",
+          "role": "source",
+          "arity": "single",
+          "required": true
+        },
+        {
+          "name": "last_frame_url",
+          "type": "string",
+          "title": "Quadro final",
+          "description": "Last frame image URL.",
+          "modality": "image",
+          "role": "source",
+          "arity": "single",
+          "required": false
+        }
+      ],
+      "accepts_image": "single",
+      "image_param": "first_frame_url",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "negative_prompt": {
+          "name": "negative_prompt",
+          "type": "string",
+          "description": "Negative prompt. Maximum length: 500 characters."
+        },
+        "resolution": {
+          "name": "resolution",
+          "type": "string",
+          "enum": [
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        "duration": {
+          "name": "duration",
+          "type": "number",
+          "default": 5,
+          "min": 2,
+          "max": 15
+        },
+        "seed": {
+          "name": "seed",
+          "type": "number",
+          "min": 0,
+          "max": 2147483647
+        },
+        "nsfw_checker": {
+          "name": "nsfw_checker",
+          "type": "string"
+        }
+      },
+      "pricing": {
+        "usd": 0.3,
+        "credits": 60,
+        "unit": "geração",
+        "source": "estimativa local; o kie publica preço só de 9 dos 99 grupos",
+        "confidence": "estimated"
+      }
+    },
+    {
+      "id": "kie/bytedance/seedance-2-fast",
+      "provider": "kie",
+      "kind": "video",
+      "lane": "i2v",
+      "label": "Seedance 2 fast · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2v",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/bytedance/seedance-2-fast",
+      "image_input": {
+        "name": "first_frame_url",
+        "arity": "single",
+        "required": true
+      },
+      "image_inputs": [
+        "first_frame_url",
+        "last_frame_url",
+        "reference_image_urls"
+      ],
+      "media_inputs": [
+        {
+          "name": "first_frame_url",
+          "type": "string",
+          "title": "Quadro inicial",
+          "description": "Imagem em que o vídeo começa.",
+          "modality": "image",
+          "role": "source",
+          "arity": "single",
+          "required": true
+        },
+        {
+          "name": "last_frame_url",
+          "type": "string",
+          "title": "Quadro final",
+          "description": "Imagem em que o vídeo termina.",
+          "modality": "image",
+          "role": "source",
+          "arity": "single",
+          "required": false
+        },
+        {
+          "name": "reference_image_urls",
+          "type": "array",
+          "title": "Imagens de referência",
+          "description": "Imagens de referência (URL pública).",
+          "modality": "image",
+          "role": "source",
+          "arity": "multiple",
+          "required": false,
+          "limits": {
+            "max_items": 3
+          }
+        }
+      ],
+      "accepts_image": "single",
+      "image_param": "first_frame_url",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "generate_audio": {
+          "name": "generate_audio",
+          "type": "string",
+          "default": "true"
+        },
+        "resolution": {
+          "name": "resolution",
+          "type": "string",
+          "enum": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        "aspect_ratio": {
+          "name": "aspect_ratio",
+          "type": "string",
+          "enum": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "21:9",
+            "adaptive"
+          ],
+          "default": "16:9"
+        },
+        "duration": {
+          "name": "duration",
+          "type": "number",
+          "description": "Video duration in 4-15 seconds.",
+          "default": 5
+        },
+        "nsfw_checker": {
+          "name": "nsfw_checker",
+          "type": "string"
+        }
+      },
+      "pricing": {
+        "usd": 0.25,
+        "credits": 50,
+        "unit": "geração",
+        "source": "estimativa local; o kie publica preço só de 9 dos 99 grupos",
+        "confidence": "estimated"
+      }
+    },
+    {
+      "id": "kie/pixverse-v6/transition",
+      "provider": "kie",
+      "kind": "video",
+      "lane": "i2v",
+      "label": "PixVerse V6 transição · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2v",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/pixverse/transition",
+      "image_input": {
+        "name": "first_frame_image_url",
+        "arity": "single",
+        "required": true
+      },
+      "image_inputs": [
+        "first_frame_image_url",
+        "last_frame_image_url"
+      ],
+      "media_inputs": [
+        {
+          "name": "first_frame_image_url",
+          "type": "string",
+          "title": "Quadro inicial",
+          "description": "Imagem em que o vídeo começa.",
+          "modality": "image",
+          "role": "source",
+          "arity": "single",
+          "required": true
+        },
+        {
+          "name": "last_frame_image_url",
+          "type": "string",
+          "title": "Quadro final",
+          "description": "Imagem em que o vídeo termina.",
+          "modality": "image",
+          "role": "source",
+          "arity": "single",
+          "required": false
+        }
+      ],
+      "accepts_image": "single",
+      "image_param": "first_frame_image_url",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "quality": {
+          "name": "quality",
+          "type": "string",
+          "enum": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        "duration": {
+          "name": "duration",
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 15
+        },
+        "generate_audio_switch": {
+          "name": "generate_audio_switch",
+          "type": "string",
+          "default": "false"
+        },
+        "seed": {
+          "name": "seed",
+          "type": "number",
+          "min": 0,
+          "max": 2147483647
+        }
+      },
+      "pricing": {
+        "usd": 0.2,
+        "credits": 40,
+        "unit": "geração",
+        "source": "estimativa local; o kie publica preço só de 9 dos 99 grupos",
+        "confidence": "estimated"
+      }
+    },
+    {
+      "id": "kie/minimax-h3/image-to-video",
+      "provider": "kie",
+      "kind": "video",
+      "lane": "i2v",
+      "label": "MiniMax H3 i2v · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2v",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/minimax-h3/image-to-video",
+      "image_input": {
+        "name": "first_frame_url",
+        "arity": "single",
+        "required": true
+      },
+      "image_inputs": [
+        "first_frame_url",
+        "last_frame_url"
+      ],
+      "media_inputs": [
+        {
+          "name": "first_frame_url",
+          "type": "string",
+          "title": "Quadro inicial",
+          "description": "Imagem em que o vídeo começa.",
+          "modality": "image",
+          "role": "source",
+          "arity": "single",
+          "required": true
+        },
+        {
+          "name": "last_frame_url",
+          "type": "string",
+          "title": "Quadro final",
+          "description": "Imagem em que o vídeo termina.",
+          "modality": "image",
+          "role": "source",
+          "arity": "single",
+          "required": false
+        }
+      ],
+      "accepts_image": "single",
+      "image_param": "first_frame_url",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "duration": {
+          "name": "duration",
+          "type": "number",
+          "enum": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "default": 6,
+          "min": 4,
+          "max": 15
+        },
+        "resolution": {
+          "name": "resolution",
+          "type": "string",
+          "enum": [
+            "768P",
+            "2K",
+            "value: 768P"
+          ],
+          "default": "2K"
+        }
+      },
+      "pricing": {
+        "usd": 0.3,
+        "credits": 60,
+        "unit": "geração",
+        "source": "estimativa local; o kie publica preço só de 9 dos 99 grupos",
+        "confidence": "estimated"
+      }
+    },
+    {
+      "id": "kie/hailuo/2-3-image-to-video-pro",
+      "provider": "kie",
+      "kind": "video",
+      "lane": "i2v",
+      "label": "Hailuo 2.3 Pro i2v · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2v",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/hailuo/2-3-image-to-video-pro",
+      "image_input": {
+        "name": "image_url",
+        "arity": "single",
+        "required": true
+      },
+      "image_inputs": [
+        "image_url"
+      ],
+      "media_inputs": [
+        {
+          "name": "image_url",
+          "type": "string",
+          "title": "Quadro inicial",
+          "description": "Imagem em que o vídeo começa.",
+          "modality": "image",
+          "role": "source",
+          "arity": "single",
+          "required": true
+        }
+      ],
+      "accepts_image": "single",
+      "image_param": "image_url",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "duration": {
+          "name": "duration",
+          "type": "string",
+          "enum": [
+            "6",
+            "10"
+          ],
+          "default": 6
+        },
+        "resolution": {
+          "name": "resolution",
+          "type": "string",
+          "description": "The resolution of the generated video.",
+          "enum": [
+            "768P",
+            "1080P"
+          ],
+          "default": "768P"
+        },
+        "nsfw_checker": {
+          "name": "nsfw_checker",
+          "type": "string"
+        }
+      },
+      "pricing": {
+        "usd": 0.15,
+        "credits": 30,
+        "unit": "6s",
+        "source": "publicado pelo kie (playground/pagePlaygroundGroup)",
+        "confidence": "published"
+      }
+    },
+    {
+      "id": "kie/kling/v3-turbo-image-to-video",
+      "provider": "kie",
+      "kind": "video",
+      "lane": "i2v",
+      "label": "Kling v3 turbo i2v · via kie.ai",
+      "vendor": "kie.ai",
+      "category": "i2v",
+      "thumbnail": null,
+      "doc": "https://docs.kie.ai/market/kling/v3-turbo-image-to-video",
+      "image_input": {
+        "name": "image_urls",
+        "arity": "multiple",
+        "required": true
+      },
+      "image_inputs": [
+        "image_urls"
+      ],
+      "media_inputs": [
+        {
+          "name": "image_urls",
+          "type": "array",
+          "title": "Imagens de referência",
+          "description": "Imagens de referência (URL pública).",
+          "modality": "image",
+          "role": "source",
+          "arity": "multiple",
+          "required": true
+        }
+      ],
+      "accepts_image": "multiple",
+      "image_param": "image_urls",
+      "required": [
+        "prompt"
+      ],
+      "params": {
+        "duration": {
+          "name": "duration",
+          "type": "string",
+          "default": 5
+        },
+        "resolution": {
+          "name": "resolution",
+          "type": "string",
+          "enum": [
+            "720p",
+            "1080p",
+            "value: 720p"
+          ],
+          "default": "720p"
+        }
+      },
+      "pricing": {
+        "usd": 0.35,
+        "credits": 70,
+        "unit": "geração",
+        "source": "estimativa local; o kie publica preço só de 9 dos 99 grupos",
+        "confidence": "estimated"
+      }
+    }
+  ]
+}
