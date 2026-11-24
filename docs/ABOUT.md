@@ -1,21 +1,21 @@
-# Bench Studio — what it is, and why it works this way
+# Bench Studio â€” what it is, and why it works this way
 
 The [README](../README.md) is for installing, running and maintaining the
 studio. This document is the other half: what the system does, the reasoning
 behind each choice, and what it deliberately does not do.
 
-For the internals — process anatomy, the providers layer, how cost is computed,
-where files live — read [`COMO-FUNCIONA.md`](COMO-FUNCIONA.md) (in Portuguese).
+For the internals â€” process anatomy, the providers layer, how cost is computed,
+where files live â€” read [`COMO-FUNCIONA.md`](COMO-FUNCIONA.md) (in Portuguese).
 
 ---
 
 ## Why this exists
 
-Most creative AI products combine five useful pieces—model access, prompt
-polish, routing, storage, and billing—then hide the seams behind a monthly plan.
+Most creative AI products combine five useful piecesâ€”model access, prompt
+polish, routing, storage, and billingâ€”then hide the seams behind a monthly plan.
 Bench keeps the convenience while making every seam inspectable.
 
-| Instead of… | Bench gives you… |
+| Instead ofâ€¦ | Bench gives youâ€¦ |
 | --- | --- |
 | One provider's model roadmap | A curated registry you can add to or replace |
 | A generic upload box | Controls derived from each endpoint's accepted inputs |
@@ -30,7 +30,7 @@ portable layer that connects your ideas, tools, providers, files, and costs.
 
 ## Tips that save you time and money
 
-**Start with the free routes.** Agnes (4 models) and inemaimg (2, on your own
+**Start with the free routes.** Agnes (4 models) and ARCKHÉimg (2, on your own
 GPU) cost nothing. In the Model catalog, the **No cost** switch turns exactly
 that group on. Use them to find the prompt that works, then spend on the model
 that renders it best.
@@ -42,10 +42,10 @@ old result still works. Deleting `data/catalog-prefs.json` restores the factory
 state.
 
 **Refine before you spend.** The refined prompt is editable before submission.
-Read it. It is the cheapest place to catch a misunderstanding — after you submit,
+Read it. It is the cheapest place to catch a misunderstanding â€” after you submit,
 the fix costs another run.
 
-**Keep two refiners configured.** The chain is Gemini → OpenRouter → local Codex.
+**Keep two refiners configured.** The chain is Gemini â†’ OpenRouter â†’ local Codex.
 With a single one, an exhausted quota takes the whole studio down: the prompt
 goes through raw, and Agnes rejects non-English with an error that looks like an
 Agnes problem but is not.
@@ -55,7 +55,7 @@ prompt, original idea and attachments. Redo restores all of it, so you can tweak
 one thing without paying for a rewrite.
 
 **The same model can exist on two routes.** Veo, Nano Banana, gpt-image and
-gemini-image appear via more than one provider — with different bills (dollars on
+gemini-image appear via more than one provider â€” with different bills (dollars on
 fal, plan credits on Kling). The provider is shown next to the name in the
 picker; it is a real choice, not a duplicate.
 
@@ -63,16 +63,16 @@ picker; it is a real choice, not a duplicate.
 failures. Nothing is resubmitted behind your back.
 
 **Watch disk, not CPU.** Every file is mirrored locally because provider URLs
-expire — 24h on Kling, temporary on Agnes. Roughly 1.3 MB per image and 0.7–5 MB
+expire â€” 24h on Kling, temporary on Agnes. Roughly 1.3 MB per image and 0.7â€“5 MB
 per video. The studio idles at 274 MB of RAM.
 
 **Building a website? Prefer an agent.** Codex and Claude Code write the files
 themselves and fix their own mistakes. The model engines (local Qwen, OpenRouter)
-only return text, so they need no sandbox and cost nothing — but they need more
+only return text, so they need no sandbox and cost nothing â€” but they need more
 supervision.
 
 **Point the builder at a reference you own.** Set a site or PDF of yours in
-Config and the builder calibrates its finish against it — tokens, fonts, palette,
+Config and the builder calibrates its finish against it â€” tokens, fonts, palette,
 radii. It never copies brand, copy, structure or files.
 
 ## What you can make
@@ -104,7 +104,7 @@ flowchart LR
     API --> Quote["Quote and pricing engine"]
 
     Prompt --> Router
-    Router --> Prov["fal · Kling · Agnes · kie · inemaimg"]
+    Router --> Prov["fal Â· Kling Â· Agnes Â· kie Â· ARCKHÉimg"]
     Prov --> Mirror["Local media mirror"]
 
     API --> Projects["Website and PDF runner"]
@@ -141,7 +141,7 @@ flowchart TB
 ```
 
 An aggregator may not always be the cheapest route. Bench makes that tradeoff
-explicit instead of calling it “zero markup.”
+explicit instead of calling it â€œzero markup.â€
 
 ## One request, from idea to receipt
 
@@ -222,11 +222,11 @@ The repository starts with no `data/` directory. Bench creates it on first run:
 
 ```text
 data/
-├── bench.db              # generations, assets, spend, and projects
-├── inputs/               # mirrored uploads
-├── outputs/              # mirrored generations
-├── previews/             # local video posters
-└── projects/             # website and document source files
+â”œâ”€â”€ bench.db              # generations, assets, spend, and projects
+â”œâ”€â”€ inputs/               # mirrored uploads
+â”œâ”€â”€ outputs/              # mirrored generations
+â”œâ”€â”€ previews/             # local video posters
+â””â”€â”€ projects/             # website and document source files
 ```
 
 The entire directory is ignored by Git. Deleting a result removes its local
@@ -263,26 +263,26 @@ workflow guidance. MCP provides the live execution layer.
 
 ```text
 bench-studio-public/
-├── src/                     # React interface
-├── server/
-│   ├── server.mjs           # loopback API and orchestration
-│   ├── mcp.mjs              # stdio MCP server
-│   ├── registry.json        # curated production roster
-│   ├── capabilities.json    # accepted-input contracts
-│   ├── profiles/            # prompt and pricing intelligence
-│   └── mcp-app/             # embedded MCP interface
-├── integrations/
-│   ├── skills/bench-studio/ # portable agent workflow skill
-│   └── macos/               # optional launch-agent templates
-├── tests/                   # contracts, persistence, API, a11y, and E2E
-├── docs/                    # public README media
-├── .env.example             # placeholders only
-└── package.json
+â”œâ”€â”€ src/                     # React interface
+â”œâ”€â”€ server/
+â”‚   â”œâ”€â”€ server.mjs           # loopback API and orchestration
+â”‚   â”œâ”€â”€ mcp.mjs              # stdio MCP server
+â”‚   â”œâ”€â”€ registry.json        # curated production roster
+â”‚   â”œâ”€â”€ capabilities.json    # accepted-input contracts
+â”‚   â”œâ”€â”€ profiles/            # prompt and pricing intelligence
+â”‚   â””â”€â”€ mcp-app/             # embedded MCP interface
+â”œâ”€â”€ integrations/
+â”‚   â”œâ”€â”€ skills/bench-studio/ # portable agent workflow skill
+â”‚   â””â”€â”€ macos/               # optional launch-agent templates
+â”œâ”€â”€ tests/                   # contracts, persistence, API, a11y, and E2E
+â”œâ”€â”€ docs/                    # public README media
+â”œâ”€â”€ .env.example             # placeholders only
+â””â”€â”€ package.json
 ```
 
 ## Honest boundaries
 
-- Bench is a local, single-user tool—not a hosted multi-tenant SaaS product.
+- Bench is a local, single-user toolâ€”not a hosted multi-tenant SaaS product.
 - The registry is curated intentionally; catalog presence does not guarantee
   production admission.
 - Accepted inputs do not guarantee creative fidelity.

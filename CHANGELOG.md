@@ -1,487 +1,487 @@
 # Changelog
 
-Versionamento `X.XX.YY`: dentro do mesmo major, o `YY` nunca volta a zero —
-correção incrementa `YY`, mudança de comportamento incrementa `XX` carregando o
-`YY`, e só a virada de major zera o resto.
+Versionamento `X.XX.YY`: dentro do mesmo major, o `YY` nunca volta a zero â€”
+correÃ§Ã£o incrementa `YY`, mudanÃ§a de comportamento incrementa `XX` carregando o
+`YY`, e sÃ³ a virada de major zera o resto.
 
 ## 1.20.15
 
 ### Corrigido
-- **O celular mostrava o catálogo inteiro, não os modelos que você deixou
-  ligados.** Ele filtrava só por tipo (imagem/vídeo) e ignorava os dois estados
-  que o desktop respeita: `enabled` (o que você escolheu ver na parede de
+- **O celular mostrava o catÃ¡logo inteiro, nÃ£o os modelos que vocÃª deixou
+  ligados.** Ele filtrava sÃ³ por tipo (imagem/vÃ­deo) e ignorava os dois estados
+  que o desktop respeita: `enabled` (o que vocÃª escolheu ver na parede de
   modelos) e `available` (a rota tem chave e responde). Resultado: modelo
   desligado no desktop continuava aparecendo no telefone, e modelo sem
-  credencial só falhava na hora de gerar. Agora o celular aplica o mesmo filtro
+  credencial sÃ³ falhava na hora de gerar. Agora o celular aplica o mesmo filtro
   do `src/PromptBar.jsx`.
 
 ## 1.20.14
 
 ### Mudou
-- **A sessão sobrevive ao restart do estúdio.** Antes as sessões viviam só na
-  memória, e todo `./atualizar.sh` — que reinicia o serviço no fim — expulsava
+- **A sessÃ£o sobrevive ao restart do estÃºdio.** Antes as sessÃµes viviam sÃ³ na
+  memÃ³ria, e todo `./atualizar.sh` â€” que reinicia o serviÃ§o no fim â€” expulsava
   quem estava trabalhando. Pior: a tela mostrava "Something stopped this run /
-  Authentication required." no meio de uma geração, que parece erro do provedor
-  de imagem e manda procurar o problema no lugar errado. Agora as sessões vão
+  Authentication required." no meio de uma geraÃ§Ã£o, que parece erro do provedor
+  de imagem e manda procurar o problema no lugar errado. Agora as sessÃµes vÃ£o
   para `data/sessions.json`, e quem estava logado continua logado do outro lado
   do restart.
-- O que vai para o disco é o **SHA-256 do token**, nunca o token: quem ler o
-  arquivo tem a impressão digital de uma sessão, não a sessão. Arquivo em 0600,
-  gravado por `write`+`rename` (um kill no meio não deixa JSON pela metade), e
-  arquivo corrompido não impede o estúdio de subir — só custa um login.
+- O que vai para o disco Ã© o **SHA-256 do token**, nunca o token: quem ler o
+  arquivo tem a impressÃ£o digital de uma sessÃ£o, nÃ£o a sessÃ£o. Arquivo em 0600,
+  gravado por `write`+`rename` (um kill no meio nÃ£o deixa JSON pela metade), e
+  arquivo corrompido nÃ£o impede o estÃºdio de subir â€” sÃ³ custa um login.
 - **Trocar a senha continua expulsando todo mundo**, inclusive quando a troca
   acontece com o servidor parado (`npm run set-password` numa VPS): o arquivo
-  guarda a impressão digital da senha vigente e é descartado quando ela muda.
-  Sessão expirada também não ressuscita.
+  guarda a impressÃ£o digital da senha vigente e Ã© descartado quando ela muda.
+  SessÃ£o expirada tambÃ©m nÃ£o ressuscita.
 
 ## 1.19.14
 
 ### Novo
-- **`scripts/fix-sandbox.sh` — o motor Codex volta a construir numa máquina
+- **`scripts/fix-sandbox.sh` â€” o motor Codex volta a construir numa mÃ¡quina
   nova.** No Ubuntu 24.04 o AppArmor bloqueia o `bwrap`, e a build morre
-  dizendo "o ambiente recusou todas as gravações no diretório do projeto" —
-  com o disco gravável o tempo todo. A mensagem manda procurar o problema em
-  permissão de pasta, que é o lugar errado. O script diagnostica (`--check`),
-  grava um perfil AppArmor só para o binário do bwrap, confere que passou, e
-  em VPS de container (LXC/Docker) diz que não há conserto por dentro em vez
-  de mandar rodar comando de root que não muda nada.
+  dizendo "o ambiente recusou todas as gravaÃ§Ãµes no diretÃ³rio do projeto" â€”
+  com o disco gravÃ¡vel o tempo todo. A mensagem manda procurar o problema em
+  permissÃ£o de pasta, que Ã© o lugar errado. O script diagnostica (`--check`),
+  grava um perfil AppArmor sÃ³ para o binÃ¡rio do bwrap, confere que passou, e
+  em VPS de container (LXC/Docker) diz que nÃ£o hÃ¡ conserto por dentro em vez
+  de mandar rodar comando de root que nÃ£o muda nada.
 - **`npm run doctor` testa o sandbox.** Como o doctor roda dentro do
-  `./install.sh` e de todo `./atualizar.sh`, toda máquina passa a avisar
-  sozinha — aviso, não falha: sem bwrap o estúdio sobe e constrói pelos
+  `./install.sh` e de todo `./atualizar.sh`, toda mÃ¡quina passa a avisar
+  sozinha â€” aviso, nÃ£o falha: sem bwrap o estÃºdio sobe e constrÃ³i pelos
   motores `claude` e `ollama`. Detalhes em `docs/SANDBOX-CODEX.md`.
 
 ## 1.13.7
 
 ### Mudou
 - **`npm run update` agora termina o trabalho: ele reinicia.** Antes ele parava
-  imprimindo o que você deveria digitar, o que deixava a máquina com o código
-  novo no disco e o antigo na memória — o jeito mais fácil de concluir que "a
-  correção não funcionou". Se existe um serviço systemd ativo, ele reinicia o
-  serviço; se não, usa `stop.sh` + `start.sh`. E devolve o que estava no ar:
+  imprimindo o que vocÃª deveria digitar, o que deixava a mÃ¡quina com o cÃ³digo
+  novo no disco e o antigo na memÃ³ria â€” o jeito mais fÃ¡cil de concluir que "a
+  correÃ§Ã£o nÃ£o funcionou". Se existe um serviÃ§o systemd ativo, ele reinicia o
+  serviÃ§o; se nÃ£o, usa `stop.sh` + `start.sh`. E devolve o que estava no ar:
   se a interface estava publicada na rede, volta publicada; se a interface de
-  celular estava de pé, volta também (`start.sh --mobile`). `--no-restart`
+  celular estava de pÃ©, volta tambÃ©m (`start.sh --mobile`). `--no-restart`
   desliga esse passo.
-- **`npm install` também roda quando não há `node_modules`**, não só quando o
-  `package.json` mudou — clone novo não tinha por que exigir um passo extra.
+- **`npm install` tambÃ©m roda quando nÃ£o hÃ¡ `node_modules`**, nÃ£o sÃ³ quando o
+  `package.json` mudou â€” clone novo nÃ£o tinha por que exigir um passo extra.
 
 ## 1.12.7
 
 ### Corrigido
 - **O `stop.sh` se matava sozinho.** Ele procurava qualquer processo cuja linha
-  de comando citasse `server/server.mjs`, `vite` ou `concurrently` — e a linha de
-  comando do próprio shell que roda o script cita exatamente isso. Ele derrubava
-  o terminal e morria antes de encerrar o estúdio, então "o stop não funcionou"
-  era literalmente verdade. O filtro por diretório que o comentário prometia
-  também nunca era aplicado: a variável ia para o `awk` e não era usada, então
-  outro projeto com Vite na mesma máquina estava no alcance. Agora são padrões
-  que casam com o processo (e não com quem fala dele), o diretório de trabalho
+  de comando citasse `server/server.mjs`, `vite` ou `concurrently` â€” e a linha de
+  comando do prÃ³prio shell que roda o script cita exatamente isso. Ele derrubava
+  o terminal e morria antes de encerrar o estÃºdio, entÃ£o "o stop nÃ£o funcionou"
+  era literalmente verdade. O filtro por diretÃ³rio que o comentÃ¡rio prometia
+  tambÃ©m nunca era aplicado: a variÃ¡vel ia para o `awk` e nÃ£o era usada, entÃ£o
+  outro projeto com Vite na mesma mÃ¡quina estava no alcance. Agora sÃ£o padrÃµes
+  que casam com o processo (e nÃ£o com quem fala dele), o diretÃ³rio de trabalho
   precisa estar dentro deste projeto, e nem o script nem o shell que o chamou
   entram na lista.
 
 ## 1.12.6
 
 ### Novo
-- **A interface de celular passa a funcionar na VPS, em `/m` do mesmo domínio.**
-  Sem porta nova, sem segundo certificado: ela divide o domínio, o TLS e a API
-  com o desktop. `production-build.sh` agora constrói as duas interfaces (a do
-  celular com base `/m/`, senão os arquivos apontariam para `/assets/…`, que
-  pertence ao desktop, e a página abriria em branco sem erro nenhum no log), e
+- **A interface de celular passa a funcionar na VPS, em `/m` do mesmo domÃ­nio.**
+  Sem porta nova, sem segundo certificado: ela divide o domÃ­nio, o TLS e a API
+  com o desktop. `production-build.sh` agora constrÃ³i as duas interfaces (a do
+  celular com base `/m/`, senÃ£o os arquivos apontariam para `/assets/â€¦`, que
+  pertence ao desktop, e a pÃ¡gina abriria em branco sem erro nenhum no log), e
   `production-nginx.sh` publica as duas.
-- **`npm run update` reconstrói o celular também**, quando existe `dist-mobile/`.
-  Reconstruir só o desktop deixaria o telefone servindo o pacote antigo — com o
+- **`npm run update` reconstrÃ³i o celular tambÃ©m**, quando existe `dist-mobile/`.
+  Reconstruir sÃ³ o desktop deixaria o telefone servindo o pacote antigo â€” com o
   service worker ajudando a esconder isso.
 
-### Documentação
-- **Como instalar no celular (PWA), e por que hoje não instala.** O manifesto, os
-  ícones e o service worker já existiam; o que falta é HTTPS. O Chrome só oferece
-  "Instalar" em contexto seguro, e `http://192.168.x.x:5300` não é — então o
-  worker nem registra. A tabela no README diz o que se obtém em cada endereço,
-  incluindo que o iPhone adiciona à tela de início mesmo em HTTP (ícone e tela
+### DocumentaÃ§Ã£o
+- **Como instalar no celular (PWA), e por que hoje nÃ£o instala.** O manifesto, os
+  Ã­cones e o service worker jÃ¡ existiam; o que falta Ã© HTTPS. O Chrome sÃ³ oferece
+  "Instalar" em contexto seguro, e `http://192.168.x.x:5300` nÃ£o Ã© â€” entÃ£o o
+  worker nem registra. A tabela no README diz o que se obtÃ©m em cada endereÃ§o,
+  incluindo que o iPhone adiciona Ã  tela de inÃ­cio mesmo em HTTP (Ã­cone e tela
   cheia, sem offline).
 
 ### Detalhes que evitam armadilha
-- `/m/` usa `alias` e não `root` no nginx: com `root` ele procuraria
+- `/m/` usa `alias` e nÃ£o `root` no nginx: com `root` ele procuraria
   `dist-mobile/m/...` e devolveria 404 em tudo.
-- `/m/sw.js` vai com `no-store`: senão uma versão nova do app fica presa atrás do
+- `/m/sw.js` vai com `no-store`: senÃ£o uma versÃ£o nova do app fica presa atrÃ¡s do
   service worker antigo e o telefone continua abrindo o de ontem.
-- `/m` sem barra redireciona para `/m/` — ninguém digita a barra no celular.
-- O manifesto e os ícones ficaram com caminho relativo, e o worker calcula o
+- `/m` sem barra redireciona para `/m/` â€” ninguÃ©m digita a barra no celular.
+- O manifesto e os Ã­cones ficaram com caminho relativo, e o worker calcula o
   escopo a partir de `registration.scope`: o mesmo arquivo serve na raiz (dev) e
-  em `/m/` (produção).
+  em `/m/` (produÃ§Ã£o).
 
 ## 1.11.6
 
 ### Novo
 - **Interface de celular, na porta 5300 (`npm run mobile`).** Duas telas: criar e
-  galeria. Fala com a MESMA API, pelas mesmas rotas do desktop — nada em `src/`
+  galeria. Fala com a MESMA API, pelas mesmas rotas do desktop â€” nada em `src/`
   foi tocado e nenhuma rota nova foi criada no servidor. Criar tem modo (com os
-  subcontroles dele), imagem ou vídeo, provedor, modelo, prompt, refinar, anexo
-  pela galeria ou pela câmera, o preço antes de decidir, e um botão grande.
+  subcontroles dele), imagem ou vÃ­deo, provedor, modelo, prompt, refinar, anexo
+  pela galeria ou pela cÃ¢mera, o preÃ§o antes de decidir, e um botÃ£o grande.
   Galeria tem 30 por vez com "carregar mais", filtros de tipo, provedor e
-  modelo, e toque para ver em tela cheia. É instalável (manifesto, ícones e um
-  service worker que guarda só o esqueleto — nunca `/api` nem mídia, porque um
-  histórico velho em cache mostraria uma galeria vencida como se fosse a atual).
-  Fica fora, de propósito: catálogo de modelos, projetos e configuração.
-- **Modo novo: Reframe (Mudar proporção).** É o único modo que não descreve um
-  gênero de peça — descreve uma operação, e por isso vale para qualquer assunto.
-  Ele instrui o modelo a mudar a proporção **estendendo** a imagem, nunca
-  cortando, esticando ou pondo faixas: o que já existe permanece intocado na
-  mesma escala, e o que falta em cima e embaixo (ou nas laterais) é inventado
-  como continuação natural da cena — mesma luz, mesmo grão, mesma perspectiva.
-  Existe porque o caminho ingênuo, pedir a mesma imagem noutra proporção, faz o
+  modelo, e toque para ver em tela cheia. Ã‰ instalÃ¡vel (manifesto, Ã­cones e um
+  service worker que guarda sÃ³ o esqueleto â€” nunca `/api` nem mÃ­dia, porque um
+  histÃ³rico velho em cache mostraria uma galeria vencida como se fosse a atual).
+  Fica fora, de propÃ³sito: catÃ¡logo de modelos, projetos e configuraÃ§Ã£o.
+- **Modo novo: Reframe (Mudar proporÃ§Ã£o).** Ã‰ o Ãºnico modo que nÃ£o descreve um
+  gÃªnero de peÃ§a â€” descreve uma operaÃ§Ã£o, e por isso vale para qualquer assunto.
+  Ele instrui o modelo a mudar a proporÃ§Ã£o **estendendo** a imagem, nunca
+  cortando, esticando ou pondo faixas: o que jÃ¡ existe permanece intocado na
+  mesma escala, e o que falta em cima e embaixo (ou nas laterais) Ã© inventado
+  como continuaÃ§Ã£o natural da cena â€” mesma luz, mesmo grÃ£o, mesma perspectiva.
+  Existe porque o caminho ingÃªnuo, pedir a mesma imagem noutra proporÃ§Ã£o, faz o
   modelo cortar: de 16:9 para 9:16 sobra cerca de 32% da largura, quase sempre
   decapitando o personagem.
 
 ## 1.10.6
 
 ### Novo
-- **Produção em dois degraus, com os scripts prontos.** O degrau 1 já existia
+- **ProduÃ§Ã£o em dois degraus, com os scripts prontos.** O degrau 1 jÃ¡ existia
   (`install-service.sh`: sobe no boot, volta sozinho se morrer, log no
-  `journalctl`). O degrau 2 são dois scripts novos:
-  `production-build.sh` constrói o `dist/` e troca a unit do systemd para
+  `journalctl`). O degrau 2 sÃ£o dois scripts novos:
+  `production-build.sh` constrÃ³i o `dist/` e troca a unit do systemd para
   `npm run server`; `production-nginx.sh` escreve o site, recarrega o nginx,
   abre 80/443, fecha a 5200 antiga e chama o certbot. Entre um e outro a
-  interface fica fora do ar **de propósito**: o Express serve `/media`,
+  interface fica fora do ar **de propÃ³sito**: o Express serve `/media`,
   `/inputs`, `/previews` e `/projects`, mas nunca o `dist/`. Dois valores da
-  config são deliberados — upload até 128 MB (o padrão do nginx, 1 MB, recusaria
-  uma referência comum com um 413 que parece defeito do estúdio) e espera de 15
-  minutos no proxy (os 60s padrão cortariam uma geração de vídeo sadia com 504).
-  `--print` mostra a config sem gravar nada. O README ganhou a seção explicando
+  config sÃ£o deliberados â€” upload atÃ© 128 MB (o padrÃ£o do nginx, 1 MB, recusaria
+  uma referÃªncia comum com um 413 que parece defeito do estÃºdio) e espera de 15
+  minutos no proxy (os 60s padrÃ£o cortariam uma geraÃ§Ã£o de vÃ­deo sadia com 504).
+  `--print` mostra a config sem gravar nada. O README ganhou a seÃ§Ã£o explicando
   o que cada degrau compra e o que cobra.
-- **O `update` reconstrói sozinho quando existe `dist/`.** Em produção quem
-  responde é o pacote construído: sem isso, dava para atualizar e continuar
+- **O `update` reconstrÃ³i sozinho quando existe `dist/`.** Em produÃ§Ã£o quem
+  responde Ã© o pacote construÃ­do: sem isso, dava para atualizar e continuar
   servindo o bundle antigo sem perceber.
 
 ### Mudou
-- **Refinar e Gerar ficaram um sobre o outro**, os dois sempre clicáveis. Lado a
+- **Refinar e Gerar ficaram um sobre o outro**, os dois sempre clicÃ¡veis. Lado a
   lado, o Refinar era lido como enfeite do Gerar e passava despercebido.
 
 ## 1.9.6
 
 ### Novo
-- **Código da raia no chip do modelo, com `K` quando há quadro inicial/final.**
-  `t2i`, `i2i`, `t2v`, `i2v`, `r2v` — e **`i2vK`** quando o modelo trabalha por
-  keyframe. Antes essa informação só existia como frase ("várias imagens de
-  referência"), que ocupava o chip inteiro, não dizia se havia keyframe, e sumia
+- **CÃ³digo da raia no chip do modelo, com `K` quando hÃ¡ quadro inicial/final.**
+  `t2i`, `i2i`, `t2v`, `i2v`, `r2v` â€” e **`i2vK`** quando o modelo trabalha por
+  keyframe. Antes essa informaÃ§Ã£o sÃ³ existia como frase ("vÃ¡rias imagens de
+  referÃªncia"), que ocupava o chip inteiro, nÃ£o dizia se havia keyframe, e sumia
   assim que o modelo era escolhido. Agora aparece na lista e continua no chip
   depois de selecionado.
 
 ### Corrigido
-- **O nome do modelo sumia do chip.** Ele era o único filho encolhível: faltando
-  espaço, ia a zero e o chip exibia provedor, capacidade e tipo — tudo menos
-  qual modelo estava escolhido. Quem cede espaço primeiro passa a ser a frase de
+- **O nome do modelo sumia do chip.** Ele era o Ãºnico filho encolhÃ­vel: faltando
+  espaÃ§o, ia a zero e o chip exibia provedor, capacidade e tipo â€” tudo menos
+  qual modelo estava escolhido. Quem cede espaÃ§o primeiro passa a ser a frase de
   capacidade, e o nome ganhou um piso.
-- **O botão de ampliar do vídeo cobria a etiqueta de custo.** Os dois moravam no
+- **O botÃ£o de ampliar do vÃ­deo cobria a etiqueta de custo.** Os dois moravam no
   canto superior direito; o de ampliar desceu para a coluna da esquerda.
 - **A tela cheia abria presa dentro da coluna de resultados.** Um ancestral com
-  filtro vira bloco de contenção e o `position: fixed` passa a se medir por ele.
-  Agora ela vai para o `body` por portal, como o seletor de modelos já fazia.
+  filtro vira bloco de contenÃ§Ã£o e o `position: fixed` passa a se medir por ele.
+  Agora ela vai para o `body` por portal, como o seletor de modelos jÃ¡ fazia.
 
 ## 1.8.6
 
 ### Novo
-- **`install.sh`, `start.sh` e `stop.sh` na raiz.** O caminho comum em três
-  verbos. O install para no requisito que falta em vez de deixar você com uma
-  interface que abre e não responde; o start sobe destacado, espera a porta e
-  mostra o `/api/health` (avisando que `authRequired` é o servidor funcionando);
-  o stop encerra servidor e interface pelo padrão do comando, filtrando pelo
-  diretório do projeto para não derrubar outro Node da máquina. README ganhou a
-  seção **Quick install**.
+- **`install.sh`, `start.sh` e `stop.sh` na raiz.** O caminho comum em trÃªs
+  verbos. O install para no requisito que falta em vez de deixar vocÃª com uma
+  interface que abre e nÃ£o responde; o start sobe destacado, espera a porta e
+  mostra o `/api/health` (avisando que `authRequired` Ã© o servidor funcionando);
+  o stop encerra servidor e interface pelo padrÃ£o do comando, filtrando pelo
+  diretÃ³rio do projeto para nÃ£o derrubar outro Node da mÃ¡quina. README ganhou a
+  seÃ§Ã£o **Quick install**.
 
 ### Mudou
-- **Gerar e Refinar agora são dois botões.** Era um só, que dizia "Refinar
-  prompt" e virava "Gerar" depois de refinar — então o único caminho visível
-  para gerar passava pelo refinamento. Gerar direto já existia, mas só pelo
-  Ctrl+Enter, que ninguém adivinha. Gerar é o primário; refinar virou escolha.
-  A tecla Enter continua refinando, de propósito: transformar um hábito em
-  gasto de crédito seria uma armadilha cara.
-- **Clicar no resultado abre em tela cheia.** Antes o clique não fazia nada e a
-  única forma de ver grande era baixar o arquivo ou abrir a cópia do provedor.
-  Vídeo ganhou um botão de ampliar, porque o clique no quadro cai nos controles
+- **Gerar e Refinar agora sÃ£o dois botÃµes.** Era um sÃ³, que dizia "Refinar
+  prompt" e virava "Gerar" depois de refinar â€” entÃ£o o Ãºnico caminho visÃ­vel
+  para gerar passava pelo refinamento. Gerar direto jÃ¡ existia, mas sÃ³ pelo
+  Ctrl+Enter, que ninguÃ©m adivinha. Gerar Ã© o primÃ¡rio; refinar virou escolha.
+  A tecla Enter continua refinando, de propÃ³sito: transformar um hÃ¡bito em
+  gasto de crÃ©dito seria uma armadilha cara.
+- **Clicar no resultado abre em tela cheia.** Antes o clique nÃ£o fazia nada e a
+  Ãºnica forma de ver grande era baixar o arquivo ou abrir a cÃ³pia do provedor.
+  VÃ­deo ganhou um botÃ£o de ampliar, porque o clique no quadro cai nos controles
   nativos. Fecha no Esc ou clicando fora.
 
 ### Corrigido
-- **O card de vídeo saía torto no mural.** O elemento não declara proporção
-  nenhuma até o navegador ler os metadados: desenhava na caixa padrão 300x150,
+- **O card de vÃ­deo saÃ­a torto no mural.** O elemento nÃ£o declara proporÃ§Ã£o
+  nenhuma atÃ© o navegador ler os metadados: desenhava na caixa padrÃ£o 300x150,
   o `object-fit: cover` cortava o quadro e o `min-height` deixava faixa preta.
-  Agora a proporção real do arquivo é aplicada assim que os metadados chegam.
-- **"Abrir a cópia hospedada na fal" aparecia para qualquer provedor**, inclusive
+  Agora a proporÃ§Ã£o real do arquivo Ã© aplicada assim que os metadados chegam.
+- **"Abrir a cÃ³pia hospedada na fal" aparecia para qualquer provedor**, inclusive
   quando o arquivo estava na Agnes, na kie ou na Kling. O texto passa a nomear o
   provedor real do resultado.
 
 ## 1.7.6
 
 ### Corrigido
-- **O `update` parava pedindo decisão sobre um arquivo que ele mesmo deveria
-  descartar.** A saída do `git status --porcelain` era aparada inteira, o que
-  comia o espaço inicial da primeira linha: o caminho voltava como
+- **O `update` parava pedindo decisÃ£o sobre um arquivo que ele mesmo deveria
+  descartar.** A saÃ­da do `git status --porcelain` era aparada inteira, o que
+  comia o espaÃ§o inicial da primeira linha: o caminho voltava como
   `erver/providers/kie.models.json` e deixava de casar com a lista de arquivos
-  que a máquina regrava. O `doctor` tinha o mesmo defeito, exibindo
-  `ackage.json`. Agora quem lê a saída é que apara o que precisa.
+  que a mÃ¡quina regrava. O `doctor` tinha o mesmo defeito, exibindo
+  `ackage.json`. Agora quem lÃª a saÃ­da Ã© que apara o que precisa.
 
 ## 1.7.5
 
 ### Novo
-- **`npm run doctor` — os requisitos conferidos antes de culpar a rede.** Node,
+- **`npm run doctor` â€” os requisitos conferidos antes de culpar a rede.** Node,
   npm, git, `node_modules`, `.env` (inclusive chaves declaradas mas vazias, que
-  falham como "credencial inválida" e mandam procurar no lugar errado),
-  permissão de escrita, as duas portas e o estado do repositório. Cada item
+  falham como "credencial invÃ¡lida" e mandam procurar no lugar errado),
+  permissÃ£o de escrita, as duas portas e o estado do repositÃ³rio. Cada item
   responde o que se esperava, o que se achou e o comando que resolve. Sai com
-  código 1 quando algo impede o estúdio de subir; avisos não travam nada. Não
-  escreve nada e nunca imprime valor de chave, só presença.
-- **`npm run update` — a atualização sem os tropeços conhecidos.** Descarta os
-  dois arquivos que a própria máquina reescreve (`kie.models.json` no boot,
-  `package-lock.json` no install), avança só em fast-forward, reinstala
-  dependências apenas quando `package.json` mudou, roda o `doctor` no fim e diz
-  como reiniciar. Qualquer outra alteração local **interrompe** o update e é
+  cÃ³digo 1 quando algo impede o estÃºdio de subir; avisos nÃ£o travam nada. NÃ£o
+  escreve nada e nunca imprime valor de chave, sÃ³ presenÃ§a.
+- **`npm run update` â€” a atualizaÃ§Ã£o sem os tropeÃ§os conhecidos.** Descarta os
+  dois arquivos que a prÃ³pria mÃ¡quina reescreve (`kie.models.json` no boot,
+  `package-lock.json` no install), avanÃ§a sÃ³ em fast-forward, reinstala
+  dependÃªncias apenas quando `package.json` mudou, roda o `doctor` no fim e diz
+  como reiniciar. Qualquer outra alteraÃ§Ã£o local **interrompe** o update e Ã©
   mostrada, em vez de atropelada.
 
-### Documentação
-- **As duas instalações viraram passo a passo numerado, com verificação em cada
-  ponto.** A da VPS começa no passo 0 (a versão do Node, com o caminho do
+### DocumentaÃ§Ã£o
+- **As duas instalaÃ§Ãµes viraram passo a passo numerado, com verificaÃ§Ã£o em cada
+  ponto.** A da VPS comeÃ§a no passo 0 (a versÃ£o do Node, com o caminho do
   NodeSource e a alternativa do nvm) e termina com quatro checagens: `remote.sh
   status`, `ss` mostrando `0.0.0.0:5200`, o `/api/health` e a contagem de linhas
-  `[server]` no log. O README explica que `authRequired` é o servidor
-  funcionando, e que zero linha `[server]` é o servidor que nunca subiu.
-- A seção de atualização passa a ser um comando só, com o equivalente manual ao
+  `[server]` no log. O README explica que `authRequired` Ã© o servidor
+  funcionando, e que zero linha `[server]` Ã© o servidor que nunca subiu.
+- A seÃ§Ã£o de atualizaÃ§Ã£o passa a ser um comando sÃ³, com o equivalente manual ao
   lado para quem quiser ver cada passo.
 
 ## 1.6.5
 
-### Documentação
-- **A versão do Node virou passo 0 da instalação, e ganhou um capítulo de
-  diagnóstico.** O README agora mostra como levar um Ubuntu ao Node 24 pelo
-  NodeSource (e a alternativa com nvm, quando é preciso manter versões lado a
-  lado), lembra de refazer `node_modules` depois da troca, e traz a seção
-  "quando a interface abre mas nada carrega" — o `ECONNREFUSED` em massa que
-  parece rede e é versão. O runbook de VPS ganhou o mesmo passo 0, com a nota de
-  que o Node do nvm não é encontrado por um serviço do systemd sem ajustar o
-  `PATH`. A tabela de sintomas cobre ainda o `authRequired` (que é o servidor
-  funcionando), o `git pull` travado pelos dois arquivos que a máquina regrava
+### DocumentaÃ§Ã£o
+- **A versÃ£o do Node virou passo 0 da instalaÃ§Ã£o, e ganhou um capÃ­tulo de
+  diagnÃ³stico.** O README agora mostra como levar um Ubuntu ao Node 24 pelo
+  NodeSource (e a alternativa com nvm, quando Ã© preciso manter versÃµes lado a
+  lado), lembra de refazer `node_modules` depois da troca, e traz a seÃ§Ã£o
+  "quando a interface abre mas nada carrega" â€” o `ECONNREFUSED` em massa que
+  parece rede e Ã© versÃ£o. O runbook de VPS ganhou o mesmo passo 0, com a nota de
+  que o Node do nvm nÃ£o Ã© encontrado por um serviÃ§o do systemd sem ajustar o
+  `PATH`. A tabela de sintomas cobre ainda o `authRequired` (que Ã© o servidor
+  funcionando), o `git pull` travado pelos dois arquivos que a mÃ¡quina regrava
   sozinha, e a porta fechada por falta de regra de firewall.
 
 ## 1.6.4
 
 ### Corrigido
 - **Node antigo agora falha explicando, em vez de matar o servidor calado.** Em
-  uma VPS com Node 20 o servidor saía com código 1 num
-  `ERR_UNKNOWN_BUILTIN_MODULE: node:sqlite` — o banco usa esse módulo interno,
-  que só existe a partir do Node 22.5. Como só o Vite subia, a tela abria e toda
+  uma VPS com Node 20 o servidor saÃ­a com cÃ³digo 1 num
+  `ERR_UNKNOWN_BUILTIN_MODULE: node:sqlite` â€” o banco usa esse mÃ³dulo interno,
+  que sÃ³ existe a partir do Node 22.5. Como sÃ³ o Vite subia, a tela abria e toda
   chamada `/api/` dava `ECONNREFUSED`: o sintoma parecia rede ou proxy, e a
-  causa era versão. Agora `npm run dev` e `npm run server` passam antes por um
-  `server/preflight_node.mjs`, que confere a versão e imprime o que instalar
-  (apt ou nvm). A checagem mora num arquivo separado de propósito: import de ESM
-  é resolvido antes de qualquer linha rodar, então uma verificação dentro do
-  próprio `server.mjs` nunca chegaria a executar. O `package.json` também passa
+  causa era versÃ£o. Agora `npm run dev` e `npm run server` passam antes por um
+  `server/preflight_node.mjs`, que confere a versÃ£o e imprime o que instalar
+  (apt ou nvm). A checagem mora num arquivo separado de propÃ³sito: import de ESM
+  Ã© resolvido antes de qualquer linha rodar, entÃ£o uma verificaÃ§Ã£o dentro do
+  prÃ³prio `server.mjs` nunca chegaria a executar. O `package.json` tambÃ©m passa
   a declarar `engines`.
 
 ## 1.6.3
 
 ### Mudou
-- **A confirmação de troca de raia virou um diálogo do app.** Na 1.6.2 ela usava
+- **A confirmaÃ§Ã£o de troca de raia virou um diÃ¡logo do app.** Na 1.6.2 ela usava
   `window.confirm`, que desenha uma caixa clara do navegador no meio de uma
-  interface escura — e que o usuário pode suprimir no próprio navegador, o que
-  faria a troca voltar a ser silenciosa. Agora é um `ConfirmDialog` com os
-  tokens do app: fecha no Esc, no clique fora e no botão de cancelar, confirma
-  no Enter, e o botão de confirmar recebe o foco ao abrir.
+  interface escura â€” e que o usuÃ¡rio pode suprimir no prÃ³prio navegador, o que
+  faria a troca voltar a ser silenciosa. Agora Ã© um `ConfirmDialog` com os
+  tokens do app: fecha no Esc, no clique fora e no botÃ£o de cancelar, confirma
+  no Enter, e o botÃ£o de confirmar recebe o foco ao abrir.
 
 ## 1.6.2
 
-Duas correções no caminho da imagem de referência: uma que impedia usar
-referência sem chave do fal, outra que trocava o modelo sem avisar.
+Duas correÃ§Ãµes no caminho da imagem de referÃªncia: uma que impedia usar
+referÃªncia sem chave do fal, outra que trocava o modelo sem avisar.
 
 ### Corrigido
 - **Imagem para imagem funciona sem `FAL_KEY`.** A rota `/api/upload` chamava o
-  storage do fal para QUALQUER provider. Texto para imagem passava porque não
+  storage do fal para QUALQUER provider. Texto para imagem passava porque nÃ£o
   sobe arquivo; imagem para imagem morria com "fal rejected the current API
-  credentials" — a mesma mensagem de chave inválida, mesmo quando a chave
-  simplesmente não existia. O upload remoto virou opcional: sem chave (ou se ele
-  falhar) a referência canônica é a cópia local em `/inputs/`, que o
-  `resolveAssetForProvider` já entrega no formato de cada provider — caminho
+  credentials" â€” a mesma mensagem de chave invÃ¡lida, mesmo quando a chave
+  simplesmente nÃ£o existia. O upload remoto virou opcional: sem chave (ou se ele
+  falhar) a referÃªncia canÃ´nica Ã© a cÃ³pia local em `/inputs/`, que o
+  `resolveAssetForProvider` jÃ¡ entrega no formato de cada provider â€” caminho
   local para o CLI do Kling, base64 para a Agnes.
 
 ### Mudou
 - **Anexar imagem em modelo texto para X pergunta antes de trocar de raia.** O
-  atalho continua: o app oferece o modelo irmão que aceita referência. Mas a
-  troca era silenciosa — o modelo mudava sem o usuário mandar e ele só descobria
-  depois, no rodapé. Agora confirma. A aprovação vale para o lote inteiro de
-  arquivos do mesmo clique e é zerada quando o modelo é escolhido na mão.
+  atalho continua: o app oferece o modelo irmÃ£o que aceita referÃªncia. Mas a
+  troca era silenciosa â€” o modelo mudava sem o usuÃ¡rio mandar e ele sÃ³ descobria
+  depois, no rodapÃ©. Agora confirma. A aprovaÃ§Ã£o vale para o lote inteiro de
+  arquivos do mesmo clique e Ã© zerada quando o modelo Ã© escolhido na mÃ£o.
 
 ## 1.5.2
 
-Vinte e três commits desde a 1.4.2. O fio que atravessa quase todos: a interface
-declarava menos do que o servidor já sabia, e o que não era declarado falhava
-tarde — no meio da geração, com mensagem genérica.
+Vinte e trÃªs commits desde a 1.4.2. O fio que atravessa quase todos: a interface
+declarava menos do que o servidor jÃ¡ sabia, e o que nÃ£o era declarado falhava
+tarde â€” no meio da geraÃ§Ã£o, com mensagem genÃ©rica.
 
 ### Novo
 - **Quadro inicial e final como dois seletores nomeados e numerados.** Modelo que
-  aceita primeiro e último quadro para de receber uma lista anônima onde a ordem
+  aceita primeiro e Ãºltimo quadro para de receber uma lista anÃ´nima onde a ordem
   de anexo decidia o papel de cada imagem. Dez rotas hoje, incluindo as do Kling
-  pela rota própria.
-- **Capacidade de referência à vista.** Cada modelo anuncia o que aceita antes de
-  você anexar: *1 imagem*, *até 10*, *quadro inicial + final*. Sai do schema do
-  endpoint, não de lista escrita à mão.
-- **Filtro por provedor no seletor de modelo**, e a lista abre rolada até o
-  modelo em uso, não no topo.
-- **Modos de fábrica editáveis.** Os sete deixaram de ser vitrine: dá para
+  pela rota prÃ³pria.
+- **Capacidade de referÃªncia Ã  vista.** Cada modelo anuncia o que aceita antes de
+  vocÃª anexar: *1 imagem*, *atÃ© 10*, *quadro inicial + final*. Sai do schema do
+  endpoint, nÃ£o de lista escrita Ã  mÃ£o.
+- **Filtro por provedor no seletor de modelo**, e a lista abre rolada atÃ© o
+  modelo em uso, nÃ£o no topo.
+- **Modos de fÃ¡brica editÃ¡veis.** Os sete deixaram de ser vitrine: dÃ¡ para
   editar, esconder e restaurar, submodos inclusive. O original continua no
-  código — o que você muda vira uma camada por cima, em `data/modes.json`.
+  cÃ³digo â€” o que vocÃª muda vira uma camada por cima, em `data/modes.json`.
 - **Acesso remoto num comando** (`scripts/remote.sh`), com a senha oferecida
   antes de a porta abrir, e `scripts/install-service.sh` para a unit do systemd.
-- **Oito modelos novos do kie.ai**, com o catálogo agora gerado do OpenAPI da
-  documentação em vez de escrito à mão.
+- **Oito modelos novos do kie.ai**, com o catÃ¡logo agora gerado do OpenAPI da
+  documentaÃ§Ã£o em vez de escrito Ã  mÃ£o.
 
 ### Corrigido
-- **A interface ignorava `BENCH_WEB_HOST` do `.env`.** O Vite não carrega `.env`
-  ao avaliar sua configuração; o servidor lia o arquivo e a interface não. Numa
+- **A interface ignorava `BENCH_WEB_HOST` do `.env`.** O Vite nÃ£o carrega `.env`
+  ao avaliar sua configuraÃ§Ã£o; o servidor lia o arquivo e a interface nÃ£o. Numa
   VPS isso dava `remote.sh` dizendo OPEN, firewall liberado e a porta recusando
-  conexão de fora.
-- **Porta ocupada era resolvida em silêncio** subindo uma segunda interface em
+  conexÃ£o de fora.
+- **Porta ocupada era resolvida em silÃªncio** subindo uma segunda interface em
   5201, que nenhum firewall liberava. Agora falha e diz.
 - **A API subia em todas as interfaces.** `BENCH_API_HOST` passa a ser
-  `127.0.0.1` por padrão: publicar a interface não publica mais a porta que
+  `127.0.0.1` por padrÃ£o: publicar a interface nÃ£o publica mais a porta que
   grava arquivo e gasta dinheiro.
-- **Dois dos quatro modelos do kie não existiam** (`nano-banana-pro/edit`,
-  `veo3_fast`) e só falhariam na hora de gerar. O gerador valida cada id antes
+- **Dois dos quatro modelos do kie nÃ£o existiam** (`nano-banana-pro/edit`,
+  `veo3_fast`) e sÃ³ falhariam na hora de gerar. O gerador valida cada id antes
   de gravar.
-- **Unidade de cobrança desconhecida valia 1.** O Seedance 2.5 é cobrado em
+- **Unidade de cobranÃ§a desconhecida valia 1.** O Seedance 2.5 Ã© cobrado em
   "1000 tokens" e anunciava US$ 0,0214 fixo, igual para 5s e 30s.
-- **Crédito medido virou dólar verificado.** O kie publica pares preço/crédito em
-  nove grupos e a razão bate em todos: US$ 0,005 por crédito.
-- **Referência vinda de `/previews` ou `/projects`** chegava crua no provedor.
-- **O stderr do CLI do Kling era descartado**, então todo erro dele virava
-  "sessão expirada".
-- **`--tailImage` ia para modelo que não aceita**, e modelos de até 7 ou 10
-  referências recebiam só a primeira, em silêncio.
-- **Busca anulava o filtro de saída** no seletor de modelo.
-- **Texto solto na fileira de modos** parecia um modo sem botão; e os atalhos da
+- **CrÃ©dito medido virou dÃ³lar verificado.** O kie publica pares preÃ§o/crÃ©dito em
+  nove grupos e a razÃ£o bate em todos: US$ 0,005 por crÃ©dito.
+- **ReferÃªncia vinda de `/previews` ou `/projects`** chegava crua no provedor.
+- **O stderr do CLI do Kling era descartado**, entÃ£o todo erro dele virava
+  "sessÃ£o expirada".
+- **`--tailImage` ia para modelo que nÃ£o aceita**, e modelos de atÃ© 7 ou 10
+  referÃªncias recebiam sÃ³ a primeira, em silÃªncio.
+- **Busca anulava o filtro de saÃ­da** no seletor de modelo.
+- **Texto solto na fileira de modos** parecia um modo sem botÃ£o; e os atalhos da
   barra, por serem lista fixa, sobreviviam ao modo escondido e mostravam o nome
   velho do modo renomeado.
 
-### Documentação
-- README dividido: instalar/operar/manter aqui, o que o sistema é em
-  `docs/ABOUT.md`. Trilhas separadas para instalação local e em VPS, mais
-  seções de chaves, senha e manutenção.
+### DocumentaÃ§Ã£o
+- README dividido: instalar/operar/manter aqui, o que o sistema Ã© em
+  `docs/ABOUT.md`. Trilhas separadas para instalaÃ§Ã£o local e em VPS, mais
+  seÃ§Ãµes de chaves, senha e manutenÃ§Ã£o.
 - `docs/ACESSO-REMOTO.md` e `docs/KIE-MODELOS.md` (levantamento dos 169 modelos
-  do kie, com o que está registrado e por quê).
+  do kie, com o que estÃ¡ registrado e por quÃª).
 - Guia de uso publicado em `guia/`, no GitHub Pages.
 
 ## 1.4.2
 
 ### Novo
-- **Interface bilíngue (pt-BR / en), com o português como padrão.** Nenhuma
+- **Interface bilÃ­ngue (pt-BR / en), com o portuguÃªs como padrÃ£o.** Nenhuma
   frase voltou a ser escrita dentro do JSX: cada texto virou uma chave e as duas
-  traduções moram em `src/i18n/pt-BR.js` e `src/i18n/en.js`. O merge com o
-  upstream (`promptadvisers/bench-studio-public`) segue limpo — quando ele mexe
-  num componente, o conflito é no código, nunca em cada frase da tela.
-  - Ordem de escolha do idioma: `?lang=` na URL → escolha guardada no navegador
-    → idioma do navegador → pt-BR. Quem chega de fora cai em inglês sozinho.
+  traduÃ§Ãµes moram em `src/i18n/pt-BR.js` e `src/i18n/en.js`. O merge com o
+  upstream (`promptadvisers/bench-studio-public`) segue limpo â€” quando ele mexe
+  num componente, o conflito Ã© no cÃ³digo, nunca em cada frase da tela.
+  - Ordem de escolha do idioma: `?lang=` na URL â†’ escolha guardada no navegador
+    â†’ idioma do navegador â†’ pt-BR. Quem chega de fora cai em inglÃªs sozinho.
   - Seletor **PT/EN** no canto direito da barra do topo (e na tela de senha).
-  - O inglês é o único fallback de chave faltando: uma chave sem tradução
-    aparece em inglês, nunca em português no meio da interface em inglês.
-- **Glossário embutido** (`<Termo id="seed" />`). O jargão que a pessoa vai
-  reencontrar em qualquer outra ferramenta — *prompt*, *seed*, *upscale*,
-  *engine*, *provider*, *aspect ratio*, *MCP* — continua em inglês, mas com a
-  explicação pendurada nele, no idioma da interface e disponível ao leitor de
+  - O inglÃªs Ã© o Ãºnico fallback de chave faltando: uma chave sem traduÃ§Ã£o
+    aparece em inglÃªs, nunca em portuguÃªs no meio da interface em inglÃªs.
+- **GlossÃ¡rio embutido** (`<Termo id="seed" />`). O jargÃ£o que a pessoa vai
+  reencontrar em qualquer outra ferramenta â€” *prompt*, *seed*, *upscale*,
+  *engine*, *provider*, *aspect ratio*, *MCP* â€” continua em inglÃªs, mas com a
+  explicaÃ§Ã£o pendurada nele, no idioma da interface e disponÃ­vel ao leitor de
   tela.
-- **Erros do servidor agora carregam um `code`** estável junto da frase original.
-  A interface traduz pelo código e cai na frase crua quando o código é novo. O
-  campo `error` continua idêntico, então o MCP, a skill e qualquer outro
-  consumidor não regridem.
+- **Erros do servidor agora carregam um `code`** estÃ¡vel junto da frase original.
+  A interface traduz pelo cÃ³digo e cai na frase crua quando o cÃ³digo Ã© novo. O
+  campo `error` continua idÃªntico, entÃ£o o MCP, a skill e qualquer outro
+  consumidor nÃ£o regridem.
 
 ### Corrigido
-- **A barra do topo não cabia mais na tela do celular** — e isso já era verdade
-  antes desta versão: em 390px o conteúdo do cabeçalho media 498px, com 63px
+- **A barra do topo nÃ£o cabia mais na tela do celular** â€” e isso jÃ¡ era verdade
+  antes desta versÃ£o: em 390px o conteÃºdo do cabeÃ§alho media 498px, com 63px
   sobrando para fora (o seletor de idioma teria levado isso a 108px). Agora os
-  controles encolhem juntos abaixo de 660px, a marca perde a versão e o bloco
-  `Usage` sai (o mesmo número está no painel de custos). Medido em 360px, 390px
+  controles encolhem juntos abaixo de 660px, a marca perde a versÃ£o e o bloco
+  `Usage` sai (o mesmo nÃºmero estÃ¡ no painel de custos). Medido em 360px, 390px
   e 414px: zero de transbordo. O teste `mobile layouts have no horizontal
   overflow`, que reprovava, passa.
-- Em 768px o seletor também estourava a linha; abaixo de 980px a marca cede
-  espaço e o botão de idioma ficou compacto.
+- Em 768px o seletor tambÃ©m estourava a linha; abaixo de 980px a marca cede
+  espaÃ§o e o botÃ£o de idioma ficou compacto.
 
 ### Notas
-- Os **valores** enviados aos modelos continuam em inglês de propósito (é onde
-  eles rendem melhor): os submodos de cena, os enums de parâmetro e o prompt
-  final saem em inglês mesmo com a interface em português.
-- A suíte Playwright fixa `locale: "en-US"` e afirma o texto em inglês; o
-  caminho em português tem dois testes próprios, que forçam `?lang=pt-BR`.
+- Os **valores** enviados aos modelos continuam em inglÃªs de propÃ³sito (Ã© onde
+  eles rendem melhor): os submodos de cena, os enums de parÃ¢metro e o prompt
+  final saem em inglÃªs mesmo com a interface em portuguÃªs.
+- A suÃ­te Playwright fixa `locale: "en-US"` e afirma o texto em inglÃªs; o
+  caminho em portuguÃªs tem dois testes prÃ³prios, que forÃ§am `?lang=pt-BR`.
 
 ## 1.3.2
 
 ### Novo
-- **Tela de configuração** (botão `Config`, no topo à direita, junto de Usage e
-  Ledger). Mostra, por variável: se está presente, de onde veio (ambiente
-  exportado, `.env` do projeto, `~/.env`), os 4 últimos caracteres e o que ela
-  habilita. **Nenhum valor de segredo é enviado ao navegador** — presença,
-  origem e cauda, nada além disso. Grava no `.env` do projeto com escrita
-  atômica e permissão `600`, preservando comentários e variáveis desconhecidas.
-- **Gravação só da própria máquina.** `POST /api/config` responde 403 quando a
-  requisição não vem de loopback; com `--lan` a tela fica em modo leitura para
-  quem está na rede. A checagem é no socket, não numa flag: `BENCH_WEB_HOST`
-  governa em que interface o Vite escuta, não de onde a requisição chegou.
-- **Aviso de exposição.** Com o estúdio publicado na rede, a tela diz o que isso
-  significa: não há autenticação nenhuma, e quem alcança a porta gera com as
-  suas chaves e lê o seu histórico.
+- **Tela de configuraÃ§Ã£o** (botÃ£o `Config`, no topo Ã  direita, junto de Usage e
+  Ledger). Mostra, por variÃ¡vel: se estÃ¡ presente, de onde veio (ambiente
+  exportado, `.env` do projeto, `~/.env`), os 4 Ãºltimos caracteres e o que ela
+  habilita. **Nenhum valor de segredo Ã© enviado ao navegador** â€” presenÃ§a,
+  origem e cauda, nada alÃ©m disso. Grava no `.env` do projeto com escrita
+  atÃ´mica e permissÃ£o `600`, preservando comentÃ¡rios e variÃ¡veis desconhecidas.
+- **GravaÃ§Ã£o sÃ³ da prÃ³pria mÃ¡quina.** `POST /api/config` responde 403 quando a
+  requisiÃ§Ã£o nÃ£o vem de loopback; com `--lan` a tela fica em modo leitura para
+  quem estÃ¡ na rede. A checagem Ã© no socket, nÃ£o numa flag: `BENCH_WEB_HOST`
+  governa em que interface o Vite escuta, nÃ£o de onde a requisiÃ§Ã£o chegou.
+- **Aviso de exposiÃ§Ã£o.** Com o estÃºdio publicado na rede, a tela diz o que isso
+  significa: nÃ£o hÃ¡ autenticaÃ§Ã£o nenhuma, e quem alcanÃ§a a porta gera com as
+  suas chaves e lÃª o seu histÃ³rico.
 - **Teste de provedor pela tela** (`POST /api/config/test/:provider`): pinga de
   verdade e devolve o motivo quando falha.
-- **Error boundary por workspace.** Uma exceção numa aba vira um cartão de erro
-  naquela aba, com o resto do estúdio vivo.
+- **Error boundary por workspace.** Uma exceÃ§Ã£o numa aba vira um cartÃ£o de erro
+  naquela aba, com o resto do estÃºdio vivo.
 
 ### Corrigido
-- **A aba Models derrubava o estúdio inteiro.** `creditIds` era usado no botão
+- **A aba Models derrubava o estÃºdio inteiro.** `creditIds` era usado no botÃ£o
   "Plan credits" e nunca declarado: `ReferenceError` no render, React desmonta a
-  árvore e a página fica preta — não só o catálogo, o app todo. `freeIds` e
+  Ã¡rvore e a pÃ¡gina fica preta â€” nÃ£o sÃ³ o catÃ¡logo, o app todo. `freeIds` e
   `creditIds` agora saem de `cost_class`, derivado do adapter, em vez da lista
-  fixa `["agnes","inemaimg"]` que tinha ficado para trás na interface.
-- **O `.env` do projeto nunca era lido.** O servidor só carregava `~/.env`,
-  embora `.env.example` sempre tenha documentado a precedência com o arquivo do
-  projeto no meio. Quem copiava o exemplo para `.env` não via efeito nenhum.
-- **`BENCH_DATA_DIR` vindo de arquivo era ignorado em silêncio**: o carregamento
-  do ambiente rodava depois de `DATA` já ter sido resolvido. O carregamento
+  fixa `["agnes","ARCKHÉimg"]` que tinha ficado para trÃ¡s na interface.
+- **O `.env` do projeto nunca era lido.** O servidor sÃ³ carregava `~/.env`,
+  embora `.env.example` sempre tenha documentado a precedÃªncia com o arquivo do
+  projeto no meio. Quem copiava o exemplo para `.env` nÃ£o via efeito nenhum.
+- **`BENCH_DATA_DIR` vindo de arquivo era ignorado em silÃªncio**: o carregamento
+  do ambiente rodava depois de `DATA` jÃ¡ ter sido resolvido. O carregamento
   passou para antes de qualquer constante derivada de env.
-- **Sem `FAL_KEY`, o estúdio não subia.** Morria no boot com `exit(1)`,
-  contradizendo a regra que vale para todos os outros provedores — cada um
-  aparece indisponível com o motivo. Quem usa só Agnes ou os modelos locais não
+- **Sem `FAL_KEY`, o estÃºdio nÃ£o subia.** Morria no boot com `exit(1)`,
+  contradizendo a regra que vale para todos os outros provedores â€” cada um
+  aparece indisponÃ­vel com o motivo. Quem usa sÃ³ Agnes ou os modelos locais nÃ£o
   conseguia nem abrir a interface para descobrir o que faltava. Agora sobe com
-  um aviso, e os 37 modelos fal aparecem indisponíveis.
-- **A suíte e2e nunca tinha rodado nesta máquina** (o Chromium do Playwright não
+  um aviso, e os 37 modelos fal aparecem indisponÃ­veis.
+- **A suÃ­te e2e nunca tinha rodado nesta mÃ¡quina** (o Chromium do Playwright nÃ£o
   estava instalado). O teste `primary navigation ... without console errors`
-  cobria exatamente o bug do catálogo.
+  cobria exatamente o bug do catÃ¡logo.
 
 ## 1.2.2
 
 ### Novo
-- **Referência de acabamento configurável pela tela** (Websites e Documents), em
-  vez de só variável de ambiente. Caminho inexistente é recusado na hora.
-- Motores de modelo (Qwen local, OpenRouter) passam a receber a referência como
-  **resumo de design** — tokens, fontes, paleta, raios. Injetar o HTML cru
-  afogava o pedido: num teste medido, ocupou ~99% do prompt e a saída ignorou a
-  referência por completo.
+- **ReferÃªncia de acabamento configurÃ¡vel pela tela** (Websites e Documents), em
+  vez de sÃ³ variÃ¡vel de ambiente. Caminho inexistente Ã© recusado na hora.
+- Motores de modelo (Qwen local, OpenRouter) passam a receber a referÃªncia como
+  **resumo de design** â€” tokens, fontes, paleta, raios. Injetar o HTML cru
+  afogava o pedido: num teste medido, ocupou ~99% do prompt e a saÃ­da ignorou a
+  referÃªncia por completo.
 
 ### Corrigido
-- `stderrReason` ignorava a mensagem de um `throw new Error(...)`: o padrão
+- `stderrReason` ignorava a mensagem de um `throw new Error(...)`: o padrÃ£o
   exigia prefixo antes de "Error", casando com `TypeError` e falhando no `Error:`
   puro. A tela mostrava um quadro do stack no lugar do motivo.
 
 ## 1.1.2
 
 ### Novo
-- Provedor vira chip com filtro e interruptor próprio no catálogo.
-- Rota (provedor) visível ao lado do nome do modelo no seletor do Create.
+- Provedor vira chip com filtro e interruptor prÃ³prio no catÃ¡logo.
+- Rota (provedor) visÃ­vel ao lado do nome do modelo no seletor do Create.
 
 ### Corrigido
-- "Grátis" era suposição escrita na interface; virou classe de custo derivada do
-  orçamento de cada adapter (`no cost`, `plan credits`, `paid`, `priced after run`).
+- "GrÃ¡tis" era suposiÃ§Ã£o escrita na interface; virou classe de custo derivada do
+  orÃ§amento de cada adapter (`no cost`, `plan credits`, `paid`, `priced after run`).
 
 ## 1.0.1
 
 ### Corrigido
-- Clicar num card para ligar um modelo levava para a tela de criação. O modo
-  curadoria escondido acabou: cada card tem interruptor próprio, sempre visível.
+- Clicar num card para ligar um modelo levava para a tela de criaÃ§Ã£o. O modo
+  curadoria escondido acabou: cada card tem interruptor prÃ³prio, sempre visÃ­vel.
 
 ## 1.0.0
 
-Primeira versão desta linha: camada de providers (fal, Agnes, KIE, Kling,
-inemaimg), aba de modos, curadoria de catálogo, construtor com motor escolhível
+Primeira versÃ£o desta linha: camada de providers (fal, Agnes, KIE, Kling,
+ARCKHÉimg), aba de modos, curadoria de catÃ¡logo, construtor com motor escolhÃ­vel
 e cadeia de refino de prompt com fallback.

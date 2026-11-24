@@ -2,7 +2,7 @@
 
 # Bench Studio
 
-**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+**ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
 
 ### Stop renting the wrapper. Own the creative layer.
 
@@ -18,13 +18,13 @@ A local-first creative studio for images, videos, websites, designed PDFs, and A
 works this way lives in **[docs/ABOUT.md](docs/ABOUT.md)**; the internals are in
 **[docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md)**.
 
-**[Install locally](#install-a--local-machine)** · **[Install on a VPS](#install-b--vps-reachable-from-outside)** · **[Keep it running](#keep-it-running-systemd)** · **[Update](#updating-an-existing-install)** · **[API keys](#api-keys-what-is-required-and-how-to-change-them)** · **[Passwords](#passwords)** · **[Modes](#creation-modes-and-their-sub-controls)** · **[Maintenance](#maintenance)** · **[Remote access](#remote-access-reference-remotesh)** · **[Security](#security-and-privacy)**
+**[Install locally](#install-a--local-machine)** Â· **[Install on a VPS](#install-b--vps-reachable-from-outside)** Â· **[Keep it running](#keep-it-running-systemd)** Â· **[Update](#updating-an-existing-install)** Â· **[API keys](#api-keys-what-is-required-and-how-to-change-them)** Â· **[Passwords](#passwords)** Â· **[Modes](#creation-modes-and-their-sub-controls)** Â· **[Maintenance](#maintenance)** Â· **[Remote access](#remote-access-reference-remotesh)** Â· **[Security](#security-and-privacy)**
 
 </div>
 
-## 📖 User guide
+## ðŸ“– User guide
 
-Complete guide in Portuguese (landing page + step-by-step): **https://inematds.github.io/bench-studio-br/guia/en/**
+Complete guide in Portuguese (landing page + step-by-step): **https://linnoff88-dev.github.io/
 
 ![Bench Studio model catalog](docs/bench-studio-models.png)
 
@@ -51,19 +51,19 @@ sequence to get right.
 | --- | --- |
 | `./instalar.sh` (or `./install.sh`) | First install: checks Node, installs dependencies, creates `.env`, runs the doctor. Stops on the requirement that is missing. |
 | `./atualizar.sh` | Everything an update is: fetch, install, rebuild, verify, restart. One command. |
-| `./start.sh` / `./start.sh --mobile` | Starts it detached and confirms it is really up — with the phone interface too, if you ask. |
+| `./start.sh` / `./start.sh --mobile` | Starts it detached and confirms it is really up â€” with the phone interface too, if you ask. |
 | `./stop.sh` | Stops the interfaces and server **of this project**, and nothing else on the machine. |
 | `./resolver.sh` | *"It is not working, now what?"* Checks what actually breaks, in the order it usually breaks, and fixes what is safe to fix. `--so-ver` only reports. |
 
-Plus `./mobile.sh [subir|parar|status]` when only the phone interface matters —
+Plus `./mobile.sh [subir|parar|status]` when only the phone interface matters â€”
 it is a separate process from the desktop one and can be handled on its own.
 
 **Why `./atualizar.sh` instead of just `npm run update`.** The update logic that
-runs is the copy **on disk** — the old one. An improvement to the updater only
+runs is the copy **on disk** â€” the old one. An improvement to the updater only
 takes effect the *next* time you update. That is how a VPS once updated its
 files and did not restart: the version installed there did not yet know how to.
-`./atualizar.sh` inverts the order — fetch first, then run the freshly pulled
-logic — so one pass is always enough.
+`./atualizar.sh` inverts the order â€” fetch first, then run the freshly pulled
+logic â€” so one pass is always enough.
 
 ### First update of an older install
 
@@ -92,13 +92,13 @@ opens and answers nothing.
 
 ```bash
 # 1. get the code
-git clone https://github.com/inematds/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/bench-studio-br.git
 cd bench-studio-br
 
-# 2. install — checks Node, installs dependencies, creates .env, runs the doctor
+# 2. install â€” checks Node, installs dependencies, creates .env, runs the doctor
 ./instalar.sh
 
-# 3. start — detached, and it confirms the ports really answered
+# 3. start â€” detached, and it confirms the ports really answered
 ./start.sh --mobile        # without --mobile, only the desktop interface
 
 # 4. from here on, updating is one command
@@ -115,13 +115,13 @@ cd bench-studio-br
 
 What each one guarantees:
 
-- **`./instalar.sh`** refuses to continue on Node older than 22.5 — where the
-  server cannot start at all — and prints exactly how to upgrade.
+- **`./instalar.sh`** refuses to continue on Node older than 22.5 â€” where the
+  server cannot start at all â€” and prints exactly how to upgrade.
 - **`./start.sh`** writes to `~/bench.log` (`BENCH_LOG` overrides), waits for the
   port, and shows `/api/health`. `authRequired` there means the server is
   **working** and asking for the password you set.
 - **`./atualizar.sh`** fetches, installs, rebuilds, verifies, and restarts. It
-  fetches *before* running the update logic, on purpose — see
+  fetches *before* running the update logic, on purpose â€” see
   [The five verbs](#the-five-verbs).
 - **`./resolver.sh`** checks in the order things actually break, and stops at
   Node when that is the problem, because nothing else matters until it is fixed.
@@ -131,10 +131,10 @@ What each one guarantees:
   refuses to start while the API is down, instead of opening a screen with
   nothing to talk to.
 
-The English names still work — `install.sh`, `npm run update`, `npm run doctor`
-are the same code underneath — but the scripts above are the documented path.
+The English names still work â€” `install.sh`, `npm run update`, `npm run doctor`
+are the same code underneath â€” but the scripts above are the documented path.
 
-Publishing to the network needs two more steps, in this order — see
+Publishing to the network needs two more steps, in this order â€” see
 [Install B](#install-b--vps-reachable-from-outside):
 
 ```bash
@@ -146,7 +146,7 @@ npm run set-password        # the password comes BEFORE the port opens
 
 ## Before anything: what you need
 
-- **Node.js 22.5+** (24 recommended — the studio uses `node:sqlite`) and npm.
+- **Node.js 22.5+** (24 recommended â€” the studio uses `node:sqlite`) and npm.
   Nothing else is required to start. Check with `node -v` **before** installing:
   a fresh Ubuntu commonly ships Node 20, and on 20 the server cannot start at
   all (see [When the interface opens but nothing loads](#when-the-interface-opens-but-nothing-loads)).
@@ -171,7 +171,7 @@ npm run set-password        # the password comes BEFORE the port opens
 | [Kling](https://klingai.com) | 26 | plan credits | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | zero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | credits | `KIE_API_KEY` |
-| [inemaimg](https://github.com/inematds/inemaimg) | 2 | zero (your GPU) | a running local server |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) | 2 | zero (your GPU) | a running local server |
 
 Optional but worthwhile: a [Google AI Studio](https://aistudio.google.com/apikey)
 or [OpenRouter](https://openrouter.ai/keys) key for prompt refinement (without
@@ -179,35 +179,35 @@ one your prompt is sent raw, and Agnes rejects anything not in English); Google
 Chrome for PDF printing; a signed-in Codex or Claude Code for agent-driven
 website and document builds.
 
-**Then pick your path. They are separate on purpose — do one, top to bottom.**
+**Then pick your path. They are separate on purpose â€” do one, top to bottom.**
 
 | Your situation | Go to |
 |---|---|
-| It runs on the machine you sit at | [Install A — local machine](#install-a--local-machine) |
-| It runs on a VPS or a machine you reach over the network | [Install B — VPS, reachable from outside](#install-b--vps-reachable-from-outside) |
+| It runs on the machine you sit at | [Install A â€” local machine](#install-a--local-machine) |
+| It runs on a VPS or a machine you reach over the network | [Install B â€” VPS, reachable from outside](#install-b--vps-reachable-from-outside) |
 | It works, and you want it to survive reboots | [Keep it running](#keep-it-running-systemd) |
 | It works, and you want to update it | [Updating an existing install](#updating-an-existing-install) |
 
 ---
 
-## Install A — local machine
+## Install A â€” local machine
 
 For your own laptop or desktop. Nothing is published to the network: both ports
 answer only `127.0.0.1`.
 
 ```bash
-# 0. requirements, BEFORE anything else — Node 22.5+ is not optional
+# 0. requirements, BEFORE anything else â€” Node 22.5+ is not optional
 node -v
 
 # 1. code and dependencies (node_modules does NOT come with the clone)
-git clone https://github.com/inematds/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/bench-studio-br.git
 cd bench-studio-br
 npm install
-npm run doctor          # Node, npm, git, deps, .env, ports, repo — all at once
+npm run doctor          # Node, npm, git, deps, .env, ports, repo â€” all at once
 
 # 2. credentials file (.env is gitignored, so the clone has none)
 cp .env.example .env
-#    fill in what you have — or leave it empty and use the Config screen later
+#    fill in what you have â€” or leave it empty and use the Config screen later
 
 # 3. start
 npm run dev
@@ -222,12 +222,12 @@ talking to your own machine should not require one.
 | Local API | `http://localhost:8787` |
 | Health and capability summary | `http://localhost:8787/api/health` |
 
-Missing a key? The **Config** button (top right) shows every setting — present or
-missing, where the value came from, its last 4 characters — tests each provider
+Missing a key? The **Config** button (top right) shows every setting â€” present or
+missing, where the value came from, its last 4 characters â€” tests each provider
 and writes `.env` for you. See [API keys](#api-keys-what-is-required-and-how-to-change-them).
 
 If a port is occupied the studio **fails and says so** instead of quietly moving
-to the next one — a second interface nobody's firewall allows is worse than an
+to the next one â€” a second interface nobody's firewall allows is worse than an
 honest error:
 
 ```bash
@@ -239,7 +239,7 @@ do not apply to you.
 
 ---
 
-## Install B — VPS, reachable from outside
+## Install B â€” VPS, reachable from outside
 
 Same first steps, plus three that only matter when someone other than you can
 reach the port. Run it top to bottom; nothing here is optional.
@@ -255,18 +255,18 @@ node -v && npm -v
 #    (then read the systemd PATH note in "Keep it running")
 
 # 1. code and dependencies
-git clone https://github.com/inematds/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/bench-studio-br.git
 cd bench-studio-br
 
-# 2. install and check every requirement — stops on whatever is wrong
+# 2. install and check every requirement â€” stops on whatever is wrong
 ./instalar.sh
 
 # 3. credentials
 cp .env.example .env      # fill in your keys; DELETE the lines you have no key
-                          # for — a declared-but-empty key fails as "invalid
+                          # for â€” a declared-but-empty key fails as "invalid
                           # credentials", which sends you hunting the wrong bug
 
-# 4. PASSWORD, before the port opens — this order matters, see below
+# 4. PASSWORD, before the port opens â€” this order matters, see below
 npm run set-password
 
 # 5. publish the interface + firewall rule
@@ -275,21 +275,21 @@ npm run set-password
 # 6. start it so it survives your SSH session ending
 ./start.sh --mobile        # detached, waits for the ports, reports what answered
 
-# 7. verify — the machine first, the browser after
+# 7. verify â€” the machine first, the browser after
 ./scripts/remote.sh status
 ss -tlnp | grep 5200                      # must read 0.0.0.0:5200
 curl -s localhost:8787/api/health         # {"ok":true,...} or authRequired
 grep -c "\[server\]" ~/bench.log          # zero = the server never started
 ```
 
-About step 7: `authRequired` means the **server is working** — it is asking for
+About step 7: `authRequired` means the **server is working** â€” it is asking for
 the password you set in step 4. What is not fine is zero `[server]` lines in the
 log: that means only Vite came up, the interface will open and every `/api/`
 call will fail with `ECONNREFUSED`. Go to
 [When the interface opens but nothing loads](#when-the-interface-opens-but-nothing-loads).
 
 Step 6 must show `0.0.0.0:5200`. If it shows `127.0.0.1:5200`, the interface did
-not pick up `BENCH_WEB_HOST` — update first (see
+not pick up `BENCH_WEB_HOST` â€” update first (see
 [Updating](#updating-an-existing-install)); a version older than 2026-08-18 had
 that bug, and `remote.sh` would report OPEN while the socket stayed local.
 
@@ -299,12 +299,12 @@ Then open `http://<your-ip>:5200` from your browser.
 itself: `POST /api/config/password` answers 403 to anything not coming from
 loopback, session or no session. That is what stops whoever finds an open port
 from setting a password of their own and locking you out. After the port is
-open, that gap cannot be closed from the other side — so the install is the
+open, that gap cannot be closed from the other side â€” so the install is the
 moment. `remote.sh open` offers to do it for you and says clearly when you
 decline. Full rules in [Passwords](#passwords).
 
-**What stays private.** Only the interface (5200) goes out. The API (8787) —
-the port that writes files and spends money — stays on loopback. The deliberate
+**What stays private.** Only the interface (5200) goes out. The API (8787) â€”
+the port that writes files and spends money â€” stays on loopback. The deliberate
 opt-out is `BENCH_API_HOST=0.0.0.0`, and you should have a reason.
 
 **Closing it again**, when the test ends:
@@ -334,7 +334,7 @@ service. One script creates it:
 It writes `/etc/systemd/system/bench-studio.service`, reloads systemd, drops any
 process still holding the port, and enables plus starts the unit. It runs the
 studio as the **owner of the repository** rather than as whoever typed `sudo`,
-and freezes the Node directory into the unit's `PATH` — systemd's `PATH` is
+and freezes the Node directory into the unit's `PATH` â€” systemd's `PATH` is
 minimal, and without that an nvm-installed Node fails with `npm: command not
 found` in a place where only the journal would tell you.
 
@@ -350,7 +350,7 @@ sudo journalctl -u bench-studio -f     # logs
 A second, deliberately small interface for a phone. It does **not** reimplement
 the studio: it talks to the same API on 8787, through the same routes the
 desktop uses. Nothing in `src/` was changed to make it exist, and no new server
-route was added — if the desktop works, this works.
+route was added â€” if the desktop works, this works.
 
 ```bash
 npm run mobile        # http://<your-lan-ip>:5300
@@ -358,7 +358,7 @@ npm run build:mobile  # static build into dist-mobile/
 ```
 
 On a VPS it is served by nginx at **`/m`** on the same domain, next to the
-desktop — see [Production](#production-two-steps-and-what-each-one-buys-you).
+desktop â€” see [Production](#production-two-steps-and-what-each-one-buys-you).
 No second port, no second certificate.
 
 Two screens and nothing else. **Create**: mode (with its sub-controls), image or
@@ -376,23 +376,23 @@ testing:
   froze even a desktop browser, and on a phone it would also spend the data
   plan just to draw thumbnails. Video tiles are a placeholder; the file is only
   fetched when you tap.
-- **Models that require an image sink to the bottom** of the list — unless you
+- **Models that require an image sink to the bottom** of the list â€” unless you
   have attached one, or you are in Reframe mode, where the image *is* the input.
   The first version defaulted to an edit model with nothing to edit, and the
   request just hung.
 - **It binds `0.0.0.0` by default**, unlike the desktop interface. A phone UI
-  that only answers on loopback is useless — the phone is never the machine
+  that only answers on loopback is useless â€” the phone is never the machine
   running the studio. `BENCH_MOBILE_HOST` overrides it.
 
 ### Installing it on the phone (PWA)
 
-The pieces are all there — manifest, icons, and a service worker that caches the
+The pieces are all there â€” manifest, icons, and a service worker that caches the
 shell only. Nothing under `/api`, `/media`, `/inputs`, `/previews` or
 `/projects` is ever cached: a stale ledger would show an old gallery as if it
 were current.
 
 But **installability needs HTTPS**, and that is the part people trip on. Chrome
-only offers "Install" in a secure context — HTTPS or `localhost`. Reaching the
+only offers "Install" in a secure context â€” HTTPS or `localhost`. Reaching the
 studio at `http://192.168.1.x:5300` is neither, so the service worker never
 registers and the prompt never appears. That is also why the worker is only
 registered in production builds: in dev it would cache stale modules and make
@@ -401,7 +401,7 @@ Vite look broken.
 | Where you open it | What you get |
 | --- | --- |
 | `http://<lan-ip>:5300` (dev) | Works fully. No install, no offline. |
-| `http://localhost:5300` on the machine itself | Installable — useful to verify the PWA. |
+| `http://localhost:5300` on the machine itself | Installable â€” useful to verify the PWA. |
 | `https://your.domain/m` (VPS, step 2) | Installable on the phone, offline shell, own icon. |
 | iPhone on plain HTTP | *Add to Home Screen* still works: icon and full screen, but no service worker. |
 
@@ -411,11 +411,11 @@ you want to test before setting up a domain.
 
 ## Production: two steps, and what each one buys you
 
-Everything above runs `npm run dev` — a **development** server, published to the
+Everything above runs `npm run dev` â€” a **development** server, published to the
 network. It works, but it is not what that server was built for. Moving to
 production is two steps, and you can stop after the first.
 
-### Step 1 — same command, under systemd
+### Step 1 â€” same command, under systemd
 
 ```bash
 ./scripts/install-service.sh
@@ -423,11 +423,11 @@ production is two steps, and you can stop after the first.
 
 What you get: it starts at boot, **comes back on its own if it dies**, and logs
 to `journalctl` instead of a `~/bench.log` nobody rotates. No more `setsid
-nohup`. Still the Vite dev server — this step fixes *"it fell over and nobody
+nohup`. Still the Vite dev server â€” this step fixes *"it fell over and nobody
 noticed"*, nothing else. If the studio only stays up while you are testing, stop
 here.
 
-### Step 2 — a built artifact behind nginx, with TLS
+### Step 2 â€” a built artifact behind nginx, with TLS
 
 Two scripts, in this order:
 
@@ -436,9 +436,9 @@ Two scripts, in this order:
 ./scripts/production-nginx.sh --domain your.domain --email you@your.domain   # 2. nginx + certificate
 ```
 
-`production-build.sh` runs the doctor, builds **both** interfaces — `dist/` for
+`production-build.sh` runs the doctor, builds **both** interfaces â€” `dist/` for
 the desktop and `dist-mobile/` for the phone, the latter with base `/m/` so its
-assets resolve under that path — and switches the systemd unit to `npm run
+assets resolve under that path â€” and switches the systemd unit to `npm run
 server`, the API alone. **Between the two scripts the
 interface is down on purpose**: the Express app serves `/media`, `/inputs`,
 `/previews` and `/projects`, but never `dist/`. Something has to serve those
@@ -449,7 +449,7 @@ old 5200, and calls certbot. The site serves the desktop at `/`, the phone
 interface at `/m` (with `/m` redirecting to `/m/`), and proxies `/api`, `/media`,
 `/inputs`, `/previews` and `/projects` to the Node process. Three details in
 there are deliberate and easy to get wrong by hand: `/m/` uses `alias`, not
-`root` — with `root` nginx would look for `dist-mobile/m/...` and 404 on
+`root` â€” with `root` nginx would look for `dist-mobile/m/...` and 404 on
 everything; `/m/sw.js` is served with `no-store`, or a new version of the app
 stays trapped behind yesterday's service worker; and the phone shares the
 desktop's certificate and API, so there is no second port to open. Two values in that config are deliberate: uploads
@@ -470,7 +470,7 @@ a 504). Read it first with `--print`, which writes nothing.
 4. **Predictable behavior.** What is live is a fixed artifact that changes only
    when you say so, rather than a server watching your files.
 
-**What it costs.** Every update now needs a rebuild — `npm run update` does it
+**What it costs.** Every update now needs a rebuild â€” `npm run update` does it
 for you when a `dist/` (or `dist-mobile/`) exists, but if you build by hand, remember it or the
 browser keeps getting the old bundle. You also take on an nginx config and a
 certificate, and you lose live reload, which on a server is a feature.
@@ -491,7 +491,7 @@ cd bench-studio-br
 ```
 
 Use `./atualizar.sh`, not `npm run update` directly. The update logic that runs
-is the copy **on disk** — the old one — so an improvement to the updater would
+is the copy **on disk** â€” the old one â€” so an improvement to the updater would
 only take effect the *next* time. `./atualizar.sh` fetches first and then runs
 the freshly pulled logic, which is why one pass is always enough. (It also
 clears, by itself, the files the machine rewrites and the `nohup.out` that
@@ -500,13 +500,13 @@ to update.)
 
 That is the whole update. It:
 
-1. discards the two files the machine rewrites by itself —
+1. discards the two files the machine rewrites by itself â€”
    `server/providers/kie.models.json` (the server rewrites `generated_at` on
-   every boot) and `package-lock.json` (npm install) — plus build output
+   every boot) and `package-lock.json` (npm install) â€” plus build output
    (`dist/`, `dist-mobile/`, `node_modules/`), which it rebuilds anyway;
 2. fast-forwards only, never merges;
 3. reinstalls dependencies if `package.json` changed or `node_modules` is missing;
-4. rebuilds `dist/` and `dist-mobile/` when they exist — in production the
+4. rebuilds `dist/` and `dist-mobile/` when they exist â€” in production the
    browser is served the built bundle, so skipping this leaves yesterday's app
    on screen;
 5. runs `npm run doctor`;
@@ -525,7 +525,7 @@ fix did not work: new code on disk, old code in memory.
 
 A plain `git pull` also works, but on a machine that has already run the studio
 it usually aborts with *"local changes would be overwritten"* on exactly those
-two files — which is what `npm run update` handles for you.
+two files â€” which is what `npm run update` handles for you.
 
 ```bash
 # the manual equivalent, if you prefer to see each step
@@ -538,7 +538,7 @@ npm run doctor    # confirms the machine still meets the requirements
 
 Then restart it **the same way you started it**. This project installs no
 service, so `systemctl restart bench-studio` only works if you created that unit
-yourself — see *Running it as a service* under Maintenance. If you started it by
+yourself â€” see *Running it as a service* under Maintenance. If you started it by
 hand:
 
 ```bash
@@ -557,7 +557,7 @@ Why `npm run build` is in the list even though most people run `npm run dev`:
 `dist/` is not versioned, so `git pull` never updates a site that is served
 pre-built. Running the build when you did not need it costs three seconds and
 leaves an unused folder; skipping it when you did need it leaves the interface
-frozen at the old version while the server updates underneath — which looks like
+frozen at the old version while the server updates underneath â€” which looks like
 a bug and is not one. Building always is the cheaper mistake.
 
 *(If you want to know anyway: if the command that keeps the studio up is
@@ -567,7 +567,7 @@ the build is required.)*
 
 **One change can bite an existing install:** the API now binds to loopback by
 default (`BENCH_API_HOST`). It used to listen on every interface, which meant
-publishing the interface also published port 8787 — the one that writes files
+publishing the interface also published port 8787 â€” the one that writes files
 and spends money. A reverse proxy on the same machine talking to
 `127.0.0.1:8787` is unaffected. Anything reaching 8787 from another host will
 stop working, and the deliberate opt-out is `BENCH_API_HOST=0.0.0.0` in `.env`.
@@ -582,8 +582,8 @@ whether the firewall is on.
 
 | Area | Change |
 | --- | --- |
-| Reference frames | Models that accept a first and a last frame now show two named, numbered pickers instead of one anonymous list — 10 routes, including Kling's own (`--tailImage`, a CLI-side option that never appears in `who_am_i`). |
-| Model picker | Filter by provider; search no longer cancels the output filter — the three criteria combine, and an escape hatch appears when they leave the list empty. Switching image/video no longer closes the panel, and the list opens scrolled to the model in use. |
+| Reference frames | Models that accept a first and a last frame now show two named, numbered pickers instead of one anonymous list â€” 10 routes, including Kling's own (`--tailImage`, a CLI-side option that never appears in `who_am_i`). |
+| Model picker | Filter by provider; search no longer cancels the output filter â€” the three criteria combine, and an escape hatch appears when they leave the list empty. Switching image/video no longer closes the panel, and the list opens scrolled to the model in use. |
 | Capacity | Every model states what it accepts before you attach: *1 reference image*, *up to 10*, *first + last frame*. Taken from the endpoint schema, not a hand-written list. |
 | Cost | An unknown billing unit no longer counts as one unit. Seedance 2.5 bills in "1000 tokens" and used to advertise a fixed $0.0214 for a 5s clip and for a 30s one alike; it is now reported as unquotable with the unit price in plain sight. |
 | Attachments | References coming from `/previews` or `/projects` reached the provider as a raw path (`image must be a public http(s) URL`). All four static routes are resolved now, and an unresolvable one fails here, naming the missing file. |
@@ -597,20 +597,20 @@ whether the firewall is on.
 catalog explains what is unavailable and why. To generate anything at all you
 need **one** of the five providers below; everything else is additive.
 
-| Want to… | Minimum |
+| Want toâ€¦ | Minimum |
 | --- | --- |
 | Start the studio, browse the catalog, use MCP | nothing beyond Node |
 | Generate images or video, cheapest useful setup | `AGNES_API_KEY` (free tier, English prompts only) |
 | Generate with the widest catalog | `FAL_KEY` (37 routes, billed in dollars) |
-| Generate on your own GPU | a running [inemaimg](https://github.com/inematds/inemaimg) at `INEMAIMG_URL` |
+| Generate on your own GPU | a running [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) at `ARCKHÉIMG_URL` |
 | Have prompts refined and translated | `GOOGLE_API_KEY` **or** `OPENROUTER_API_KEY` |
-| Use Kling's own route | no key — `npm i -g @klingai/cli-global && kling login` |
+| Use Kling's own route | no key â€” `npm i -g @klingai/cli-global && kling login` |
 
 Prompt refinement deserves a word: without any refiner your idea is sent raw,
 and Agnes rejects Portuguese outright. It is optional in the code and close to
 mandatory in practice.
 
-`.env.example` documents all 17 variables — what each unlocks, how it bills and
+`.env.example` documents all 17 variables â€” what each unlocks, how it bills and
 where to create it. It is the reference; this table is only the shortest path.
 
 ### Three ways to set a key, one order of precedence
@@ -623,13 +623,13 @@ That order is why the Config screen warns about *shadowed* values: writing a key
 to `.env` that your shell already exports changes nothing until you restart
 without the export. A save that silently does nothing is worse than a refusal.
 
-1. **The Config screen** (button, top right) — shows every variable, whether it
+1. **The Config screen** (button, top right) â€” shows every variable, whether it
    is present, where the value came from and its last 4 characters, tests each
    provider, and writes `.env` for you with `600` permissions. It never displays
    a value, and it only accepts writes from the machine running the studio.
-2. **`.env` in the project** — `cp .env.example .env`, then edit. This is the
+2. **`.env` in the project** â€” `cp .env.example .env`, then edit. This is the
    file the Config screen writes and the one `remote.sh` touches.
-3. **Exported in the shell** — useful for a one-off run or when a secret manager
+3. **Exported in the shell** â€” useful for a one-off run or when a secret manager
    injects it:
    ```bash
    FAL_KEY=... npm run dev
@@ -639,14 +639,14 @@ without the export. A save that silently does nothing is worse than a refusal.
 
 ```bash
 # 1. change the value (Config screen, or edit .env)
-# 2. restart — keys are read at boot
+# 2. restart â€” keys are read at boot
 # restart the studio, however you run it (see Updating an existing install)
 # 3. confirm from the machine
 curl -s localhost:8787/api/health | head
 ```
 
 The Config screen has a **Test** button per provider, which makes a real call
-and reports what came back — the fastest way to tell a wrong key from an empty
+and reports what came back â€” the fastest way to tell a wrong key from an empty
 balance. A provider whose key is missing or invalid does not break the studio:
 its models are listed as unavailable, with the reason and the fix, and the rest
 keeps working.
@@ -679,7 +679,7 @@ npm run set-password -- --remove  # remove
 ```
 
 - **Where it can be run: on the machine itself**, at the keyboard or over SSH.
-  `POST /api/config/password` answers 403 to anything not coming from loopback —
+  `POST /api/config/password` answers 403 to anything not coming from loopback â€”
   session or no session. That is not an oversight, it is the protection: it stops
   whoever finds an open port from setting a password of their own and locking the
   owner out. The Config screen says so instead of showing a dead field.
@@ -690,7 +690,7 @@ npm run set-password -- --remove  # remove
   recovery path exists on purpose: whoever has that file already has the provider
   keys inside it, so guarding the password harder than the file it lives in would
   protect nothing.
-- **Set it before opening the port**, not after — see the sequence in the next
+- **Set it before opening the port**, not after â€” see the sequence in the next
   section. `./scripts/remote.sh open` offers to do it for you, and says clearly
   when you decline.
 
@@ -706,19 +706,19 @@ The **Modes** tab edits how the studio writes prompts, without touching code.
 A mode has two parts, and they enter the request at different moments:
 
 ```
-your raw idea ─────────────────────────────┐
-                                           ├─► refiner ─► final prompt ─► model
-brief ──────────► system instruction ──────┘                   ▲
-                                                               │
-sub-controls ────► "Creative direction: ..." ──────────────────┘
+your raw idea â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+                                           â”œâ”€â–º refiner â”€â–º final prompt â”€â–º model
+brief â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–º system instruction â”€â”€â”€â”€â”€â”€â”˜                   â–²
+                                                               â”‚
+sub-controls â”€â”€â”€â”€â–º "Creative direction: ..." â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 - **The brief never appears in the prompt.** It is the instruction the *refiner*
-  receives — the rule for how to rewrite your idea. Write it as a directive
+  receives â€” the rule for how to rewrite your idea. Write it as a directive
   ("keep one creator, one product, one setting"), not as a scene description.
 - **Sub-controls do appear, literally.** Each one contributes `field: value`, and
   the set is appended as `Creative direction: creator: a woman in her 20s;
-  setting: a real home setting.` That is why the factory values are in English —
+  setting: a real home setting.` That is why the factory values are in English â€”
   the model reads them. Only the label is translated. In a mode you write
   yourself, label and value are both your text, in whatever language you use.
 
@@ -730,7 +730,7 @@ Unboxing, Hyper Motion, TV Spot, Product Still, Ad with Headline):
 | Action | What happens |
 | --- | --- |
 | **Edit** a factory mode | your version is layered on top as an override; the original stays in code, untouched |
-| **Hide** a factory mode | it leaves the creation bar and moves to *Hidden* in the Modes tab — nothing is deleted |
+| **Hide** a factory mode | it leaves the creation bar and moves to *Hidden* in the Modes tab â€” nothing is deleted |
 | **Restore** | undoes both the edit and the hiding, in one click |
 | **Delete** a mode you created | actually deletes it |
 
@@ -748,14 +748,14 @@ Two things worth knowing before you add ten:
 
 - Every selected value ends up in the prompt. Fifteen fields produce a
   paragraph of direction that competes with your own idea for the model's
-  attention — the factory modes stop at three or four for that reason, not
+  attention â€” the factory modes stop at three or four for that reason, not
   because more was impossible.
 - A field with no options is dropped on save: a selector that selects nothing
   would just be a dead control on screen.
 
-In the editor each option is **its own line** — type it, press Enter, and the
+In the editor each option is **its own line** â€” type it, press Enter, and the
 next empty line is already waiting. Options used to be one comma-separated
-field, which quietly made a comma impossible inside a value; `de cima, mãos
+field, which quietly made a comma impossible inside a value; `de cima, mÃ£os
 abrindo` is a legitimate direction and used to break into two.
 
 ## When the interface opens but nothing loads
@@ -765,7 +765,7 @@ answers on `:5200`, and **every** `/api/` call fails with `ECONNREFUSED` in the
 Vite proxy log.
 
 `npm run dev` starts the server and Vite in parallel. When the server dies, Vite
-still comes up — so the interface opens and has nothing to talk to. The cause is
+still comes up â€” so the interface opens and has nothing to talk to. The cause is
 almost always Node: the database imports `node:sqlite`, which only exists from
 Node 22.5, and on Node 20 the process exits immediately with
 `ERR_UNKNOWN_BUILTIN_MODULE`.
@@ -790,11 +790,11 @@ curl -s ifconfig.me # and is this the IP your name resolves to?
 ```
 
 If you keep more than one server, it is entirely possible to update one, restart
-it, verify it — and be looking at the other one in the browser the whole time.
+it, verify it â€” and be looking at the other one in the browser the whole time.
 Confirm the version through the **running process**, never through the files:
 
 ```bash
-curl -s localhost:8787/api/health   # {"ok":true,"version":"…"}  or authRequired
+curl -s localhost:8787/api/health   # {"ok":true,"version":"â€¦"}  or authRequired
 ```
 
 `authRequired` is the server working and asking for the password you set.
@@ -803,7 +803,7 @@ curl -s localhost:8787/api/health   # {"ok":true,"version":"…"}  or authRequir
 validates by reaching the IP the name resolves to. If `dig +short your.domain`
 does not equal `curl -s ifconfig.me` on the studio machine, `production-nginx.sh`
 will fail at the certbot step, and no flag works around it. Fix the DNS record
-first — or point a fresh subdomain at the right machine, which changes nothing
+first â€” or point a fresh subdomain at the right machine, which changes nothing
 that already works.
 
 ### The phone interface is not answering
@@ -815,16 +815,16 @@ opening the desktop says nothing about it.
 ss -tlnp | grep -E '5200|5300'   # 5300 present? and on 0.0.0.0, not 127.0.0.1?
 ```
 
-- **Nothing on 5300** — it was never started. `./start.sh --mobile` starts both,
+- **Nothing on 5300** â€” it was never started. `./start.sh --mobile` starts both,
   and `./mobile.sh subir` starts just the phone one. `./atualizar.sh` brings back
   whatever was already running, which is not the same as starting it the first
   time.
-- **Answers by IP, refuses by name** — `403 Blocked request. This host is not
+- **Answers by IP, refuses by name** â€” `403 Blocked request. This host is not
   allowed` comes from Vite, which rejects a `Host` header it does not know (DNS
   rebinding protection). Because the IP works, it looks like DNS or firewall and
   is neither. Fixed in 1.15.11; on an older install, update.
-- **On 5300 but unreachable from the phone** — firewall: `ufw allow 5300/tcp`.
-- **Started and died** — the reason is in the log, and the fastest way to read it
+- **On 5300 but unreachable from the phone** â€” firewall: `ufw allow 5300/tcp`.
+- **Started and died** â€” the reason is in the log, and the fastest way to read it
   is to run it in the foreground, where nothing swallows the error:
 
 ```bash
@@ -832,7 +832,7 @@ cd <project> && npm run mobile 2>&1 | head -30
 ```
 
 `Missing script: mobile` or a missing `mobile/` folder both mean the same thing:
-the pull never landed. Run `npm run update` and read its output to the end — it
+the pull never landed. Run `npm run update` and read its output to the end â€” it
 stops and names the files when a local change would be overwritten.
 
 In production behind nginx none of this applies: the phone interface is served
@@ -845,21 +845,21 @@ the first four before they bite.
 
 | Symptom | Real cause | Fix | Since |
 | --- | --- | --- | --- |
-| Interface opens, every `/api/` gives `ECONNREFUSED`, no `[server]` lines in the log | Node 20: the server dies importing `node:sqlite`, Vite comes up anyway | Node 22.5+ — `npm run dev` now refuses to start instead of dying silently | 1.6.4 |
+| Interface opens, every `/api/` gives `ECONNREFUSED`, no `[server]` lines in the log | Node 20: the server dies importing `node:sqlite`, Vite comes up anyway | Node 22.5+ â€” `npm run dev` now refuses to start instead of dying silently | 1.6.4 |
 | `Upload failed: fal rejected the current API credentials` on image-to-image, while text-to-image works fine | The upload route sent **every** provider's reference through fal storage. No file is uploaded in text-to-image, so only the reference path broke | Reference now falls back to the local copy in `/inputs/`; fal upload is optional | 1.6.2 |
 | The same 401, worded `Invalid Authorization header format` | An `.env` line declaring `FAL_KEY=` with no value: the header went out as `Key ` | Delete the line instead of leaving it empty. `npm run doctor` flags this | 1.6.5 |
-| The model changed by itself after attaching an image | Deliberate shortcut — a text-to-X model handed the job to its image-capable sibling — but it happened silently | It asks first, in an in-app dialog | 1.6.3 |
+| The model changed by itself after attaching an image | Deliberate shortcut â€” a text-to-X model handed the job to its image-capable sibling â€” but it happened silently | It asks first, in an in-app dialog | 1.6.3 |
 | `git pull`: *"local changes would be overwritten"* on files you never touched | The machine rewrites them: `kie.models.json` (boot) and `package-lock.json` (npm install) | `npm run update` discards exactly those two and nothing else | 1.7.5 |
-| A fix that "did not work" on the VPS | It was pulled on a **different machine** than the one serving | `hostname` first. Confirm the version through the running process — `curl -s localhost:8787/api/health` — not just the files | — |
+| A fix that "did not work" on the VPS | It was pulled on a **different machine** than the one serving | `hostname` first. Confirm the version through the running process â€” `curl -s localhost:8787/api/health` â€” not just the files | â€” |
 | A fix that "did not work" on the right machine | Update left new code on disk and the old process in memory | `npm run update` now restarts too (since 1.13.7) | 1.13.7 |
-| `<domain>:5300` never answers | The name resolves to a machine that does not run the studio | `dig +short <domain>` vs `curl -s ifconfig.me` on the studio host | — |
+| `<domain>:5300` never answers | The name resolves to a machine that does not run the studio | `dig +short <domain>` vs `curl -s ifconfig.me` on the studio host | â€” |
 | `<domain>:5300` answers `403 Blocked request` while the IP works | Vite rejects an unknown `Host` header | Update: the phone config lacked `allowedHosts` | 1.15.11 |
-| `./algo.sh: command not found` | Unix does not look in the current folder | Prefix it: `./atualizar.sh` | — |
-| `git pull` blocked by a file you never edited | Only its **permission** changed (`old mode 100755 / new mode 100644`) — git counts that as a change | `git checkout -- <file>`, or just `./atualizar.sh` | — |
+| `./algo.sh: command not found` | Unix does not look in the current folder | Prefix it: `./atualizar.sh` | â€” |
+| `git pull` blocked by a file you never edited | Only its **permission** changed (`old mode 100755 / new mode 100644`) â€” git counts that as a change | `git checkout -- <file>`, or just `./atualizar.sh` | â€” |
 | Updated, but the process still reports the old version | The update fetched and then exited saying "already up to date" | `./atualizar.sh` now compares the running version too | 1.15.12 |
-| certbot fails on a domain you own | Same thing: the record points elsewhere | Fix the A record, or use a subdomain aimed at the studio machine | — |
-| `authRequired` on `/api/health` | A password is set — this is the server working | Log in through the interface | — |
-| Port 5200 unreachable from outside | Firewall rule missing | `./scripts/remote.sh open` | — |
+| certbot fails on a domain you own | Same thing: the record points elsewhere | Fix the A record, or use a subdomain aimed at the studio machine | â€” |
+| `authRequired` on `/api/health` | A password is set â€” this is the server working | Log in through the interface | â€” |
+| Port 5200 unreachable from outside | Firewall rule missing | `./scripts/remote.sh open` | â€” |
 
 Two habits that would have caught most of them: read the version from the
 **running process**, not from the files on disk, and check `node -v` before
@@ -872,7 +872,7 @@ Routine care, roughly in order of how often you will need it.
 | Task | Command |
 | --- | --- |
 | Update the install | `npm run update`, then restart |
-| Move to production (build + nginx + TLS) | `./scripts/production-build.sh` then `./scripts/production-nginx.sh --domain …` |
+| Move to production (build + nginx + TLS) | `./scripts/production-build.sh` then `./scripts/production-nginx.sh --domain â€¦` |
 | Check requirements (Node, deps, ports, keys) | `npm run doctor` |
 | Is it healthy? | `curl -s localhost:8787/api/health` |
 | Is it exposed, and how? | `./scripts/remote.sh status` |
@@ -881,7 +881,7 @@ Routine care, roughly in order of how often you will need it.
 | Rebuild the input manifest | `npm run capabilities` |
 | Check the MCP contract | `npm run test:mcp` |
 | Run the fast test suite | `npm run test:contracts` |
-| Full release check | `npm run test:release` (needs a `FAL_KEY` — see Known issues) |
+| Full release check | `npm run test:release` (needs a `FAL_KEY` â€” see Known issues) |
 
 Need it to survive a reboot? See [Keep it running](#keep-it-running-systemd).
 
@@ -893,12 +893,12 @@ up that folder and you have backed up the studio; `BENCH_DATA_DIR` moves it
 elsewhere, e.g. to a larger disk.
 
 **Disk grows with use.** Generated video is the bulk of it. Deleting files under
-`data/outputs` frees space and leaves the ledger entry intact — the row keeps
+`data/outputs` frees space and leaves the ledger entry intact â€” the row keeps
 what it cost and which model made it, and only the local copy is gone.
 
 **The catalog refreshes itself.** The interval is the `auto` selector on the
 catalog title line (manual, 1h, 6h, 24h, weekly); `Refresh catalog` next to it
-does it now. `server/capabilities.json` is versioned but self-invalidating — when
+does it now. `server/capabilities.json` is versioned but self-invalidating â€” when
 a model's declared inputs change, it rebuilds on the next boot.
 
 **After updating, if the interface looks stale**, the build is the usual reason:
@@ -921,9 +921,9 @@ reference for the script it uses.
 
 **What it touches, and nothing else:**
 
-- `.env` — `BENCH_WEB_HOST=0.0.0.0` and `BENCH_API_HOST=127.0.0.1`, written `600`
-- `ufw` — `allow OpenSSH` first, then `allow <port>/tcp`
-- `data/remote.state` — the port, the previous `BENCH_WEB_HOST`, whether the rule
+- `.env` â€” `BENCH_WEB_HOST=0.0.0.0` and `BENCH_API_HOST=127.0.0.1`, written `600`
+- `ufw` â€” `allow OpenSSH` first, then `allow <port>/tcp`
+- `data/remote.state` â€” the port, the previous `BENCH_WEB_HOST`, whether the rule
   was created, any IP restriction, and when
 
 **Decisions inside the script:**
@@ -940,12 +940,12 @@ reference for the script it uses.
 
 **A restart is required after `open` and after `close`**, because both write to
 `.env` and the process reads the host it binds to at boot. Until you restart, the
-file says one thing and the running socket does another — which `status` reports.
+file says one thing and the running socket does another â€” which `status` reports.
 
 > **Updating from a version before 2026-08-18:** `open` could report OPEN, write
 > `.env`, add the firewall rule, and the interface would still answer only
 > `127.0.0.1`. Vite does not load `.env` into `process.env` while evaluating its
-> config, so `vite.config.js` never saw `BENCH_WEB_HOST` — the server read the
+> config, so `vite.config.js` never saw `BENCH_WEB_HOST` â€” the server read the
 > file and the interface did not. It reads `.env` itself now, with the same
 > precedence.
 
@@ -957,7 +957,7 @@ hardening order is in [Leaving it up safely](#leaving-it-up-safely).
 In rough order of what actually protects you:
 
 1. **Set a password, at install time.** On a machine that will be reachable, make
-   it part of the setup — `npm install`, then `npm run set-password`, then
+   it part of the setup â€” `npm install`, then `npm run set-password`, then
    `./scripts/remote.sh open`. Doing it in that order means the studio is never
    open without one, and you never need the password screen you cannot use from
    the network anyway.
@@ -966,7 +966,7 @@ In rough order of what actually protects you:
 3. **Narrow who can reach it.** `./scripts/remote.sh open --ip <your-ip>` beats
    an open port. A Tailscale address beats both, and needs no port at all.
 4. **Turn the firewall on.** `./scripts/remote.sh open --firewall` allows SSH
-   first, then enables ufw. Also check your VPS provider's own firewall panel —
+   first, then enables ufw. Also check your VPS provider's own firewall panel â€”
    it sits in front of ufw and answers to nobody on the machine.
 5. **Terminate HTTPS in front.** Point a domain at the machine and put nginx or
    Caddy in front with a Let's Encrypt certificate, proxying `/api`, `/media`,
@@ -975,7 +975,7 @@ In rough order of what actually protects you:
    this, make the proxy send `X-Forwarded-For`: the machine-only rule below
    depends on it.
 6. **Run it as its own user, not root,** under a systemd unit, with `.env` at
-   `600` — which is how the studio writes it.
+   `600` â€” which is how the studio writes it.
 7. **Close it when the test ends.** `./scripts/remote.sh close`. An exposure you
    forgot about is the one that costs you provider credits.
 
@@ -983,11 +983,11 @@ In rough order of what actually protects you:
 
 | Document | What it covers |
 |---|---|
-| [`docs/ABOUT.md`](docs/ABOUT.md) | What the studio is, the reasoning behind each choice, and what it deliberately does not do — everything this README used to carry between the install steps |
+| [`docs/ABOUT.md`](docs/ABOUT.md) | What the studio is, the reasoning behind each choice, and what it deliberately does not do â€” everything this README used to carry between the install steps |
 | [`docs/COMO-FUNCIONA.md`](docs/COMO-FUNCIONA.md) | How the system works inside: the provider contract, the traps measured per provider, cost classes, availability vs curation, the refine chain, the builder, and the security model |
 | [`docs/ACESSO-REMOTO.md`](docs/ACESSO-REMOTO.md) | Remote access and VPS: why the password comes before the port, what `remote.sh` touches, the hardening order, and what remains open |
 | [`docs/KIE-MODELOS.md`](docs/KIE-MODELOS.md) | Survey of the kie.ai catalog (169 models): actual API IDs, each model's inputs, which have first and last frames, and why only four are registered |
-| [`docs/HISTORICO.md`](docs/HISTORICO.md) | Everything built on top of the original kit, and every bug found — separating the ones that were already there from the ones introduced along the way |
+| [`docs/HISTORICO.md`](docs/HISTORICO.md) | Everything built on top of the original kit, and every bug found â€” separating the ones that were already there from the ones introduced along the way |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version by version |
 | [`.env.example`](.env.example) | All 16 settings, what each unlocks, and where to get the key |
 | [`SECURITY.md`](SECURITY.md) | Threat model and reporting |
@@ -1010,20 +1010,20 @@ In rough order of what actually protects you:
 
 ## Security and privacy
 
-**Default posture.** Both ports bind to loopback and there is **no password** —
+**Default posture.** Both ports bind to loopback and there is **no password** â€”
 talking to your own machine should not require one. Nothing leaves your machine
 except the calls you make to the providers you configured.
 
 **Keys.** Read server-side, never returned to the UI. The Config screen shows
-presence, origin, and the last 4 characters — never the value. `.env` is written
+presence, origin, and the last 4 characters â€” never the value. `.env` is written
 with owner-only permissions (`600`) and is gitignored.
 
 **Optional password.** Set `BENCH_PASSWORD` and the API requires a session. It
 is a scrypt hash, it can only be set from the machine itself, and forgetting it
-is recoverable by deleting the line — the full rules are in [Passwords](#passwords).
+is recoverable by deleting the line â€” the full rules are in [Passwords](#passwords).
 
 **Writing settings is machine-only.** Even with a valid session, `POST` to the
-config endpoints is refused from the network — changing keys requires being at
+config endpoints is refused from the network â€” changing keys requires being at
 the machine. This survives the dev proxy: the API only trusts a forwarded origin
 when the socket is already loopback, so a request from the network cannot forge
 one.
@@ -1032,7 +1032,7 @@ one.
 Prefer reaching the studio over Tailscale or behind a password-protected reverse
 proxy rather than an open port. Generated media may still be retained by the
 provider under that provider's terms, and website builds can invoke a locally
-authenticated coding agent — review generated source before deploying it.
+authenticated coding agent â€” review generated source before deploying it.
 
 Read [SECURITY.md](SECURITY.md) before exposing, modifying, or redistributing
 the service.
@@ -1047,8 +1047,8 @@ the service.
 ## Language / Idioma
 
 The interface speaks **Portuguese (pt-BR) and English**. It picks the language
-in this order: `?lang=pt-BR` in the URL → the choice stored in this browser →
-your browser's language → pt-BR. Use the **PT/EN** button on the right of the
+in this order: `?lang=pt-BR` in the URL â†’ the choice stored in this browser â†’
+your browser's language â†’ pt-BR. Use the **PT/EN** button on the right of the
 top bar to switch at any time; the choice sticks.
 
 The interface is **bilingual (pt-BR / en)**, with Portuguese as the default. If
@@ -1056,14 +1056,14 @@ your browser is set to another language, it automatically switches to English.
 The **PT/EN** button on the right side of the top bar switches at any time.
 
 Jargon such as *prompt*, *seed*, *upscale*, *engine*, and *provider* stays in
-English on purpose — it is the vocabulary you will encounter in any other
-tool — but explanations are available on hover.
+English on purpose â€” it is the vocabulary you will encounter in any other
+tool â€” but explanations are available on hover.
 
 What **does not** change language: the values sent to the models. Scene
 sub-modes, parameter enums, and the final prompt always come out in English,
 which is where these models perform best.
 
-Translations live in `src/i18n/pt-BR.js` and `src/i18n/en.js` — no sentence is
+Translations live in `src/i18n/pt-BR.js` and `src/i18n/en.js` â€” no sentence is
 written inside JSX. To add a language, copy one of the two files, register it in
 `src/i18n/index.jsx`, and you are done.
 
@@ -1074,9 +1074,9 @@ when `npm run test:release` is not all green:
 
 | Test | Status |
 | --- | --- |
-| `an attachment follows compatible models…` (desktop + mobile) | Fails. Predates this fork's i18n work; the model it reaches for is not offered when your catalog differs. |
+| `an attachment follows compatible modelsâ€¦` (desktop + mobile) | Fails. Predates this fork's i18n work; the model it reaches for is not offered when your catalog differs. |
 | `creator visual contract stays stable` (mobile) | Fails. The committed baseline was captured on macOS; a Linux run renders different type. |
-| `invalid generation and project requests…` (`tests/api.test.mjs`) | Needs a working `FAL_KEY`; without one the model it probes reports "unavailable" before the case under test. |
+| `invalid generation and project requestsâ€¦` (`tests/api.test.mjs`) | Needs a working `FAL_KEY`; without one the model it probes reports "unavailable" before the case under test. |
 | `every workspace has no serious accessibility violations` | Passes with providers reachable. With most models unavailable, the dimmed cards drop below the AA contrast threshold. |
 
 `npm run test:contracts`, `npm run test:mcp`, and the remaining 25 end-to-end
@@ -1092,7 +1092,7 @@ Three product-side gaps, stated rather than hidden:
   per-model price API; Veo 3.1, Sora 2, Wan, and Suno exist there and are not
   registered here. Adding one is an entry in `kie.models.json` plus a price in
   `PRICE`.
-- **The read-only Config screen is half done** — see the table in
+- **The read-only Config screen is half done** â€” see the table in
   `docs/ACESSO-REMOTO.md`.
 
 ## Fork and license
@@ -1100,20 +1100,20 @@ Three product-side gaps, stated rather than hidden:
 This is a fork of **[promptadvisers/bench-studio-public](https://github.com/promptadvisers/bench-studio-public)** (MIT).
 What this fork adds on top of upstream:
 
-- Four extra providers beyond fal — **Agnes AI** (zero cost), **kie.ai**,
-  **Kling** (official CLI / OAuth), and **inemaimg** (your own local GPU).
+- Four extra providers beyond fal â€” **Agnes AI** (zero cost), **kie.ai**,
+  **Kling** (official CLI / OAuth), and **ARCKHÉimg** (your own local GPU).
 - An optional **studio password** (scrypt hash) and a LAN-exposure warning.
 - The **Config** screen: which keys are present, where each came from, and what
-  it enables — without ever sending a secret to the browser.
+  it enables â€” without ever sending a secret to the browser.
 - The **bilingual interface** described above.
 
 The upstream copyright and the [MIT License](LICENSE) are preserved unchanged.
-Bugs in this fork are ours, not upstream's — report them here.
+Bugs in this fork are ours, not upstream's â€” report them here.
 
 ---
 
 <div align="center">
 
-**The models do the heavy lifting. Bench makes the layer around them visible—and yours.**
+**The models do the heavy lifting. Bench makes the layer around them visibleâ€”and yours.**
 
 </div>

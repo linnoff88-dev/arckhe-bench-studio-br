@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # Bench Studio
 
@@ -24,7 +24,7 @@ works this way lives in **[docs/ABOUT.md](docs/ABOUT.md)**; the internals are in
 
 ## ðŸ“– Guia de uso
 
-Guia completo em portuguÃªs (landing + passo a passo): **https://inematds.github.io/bench-studio-br/guia/**
+Guia completo em portuguÃªs (landing + passo a passo): **https://linnoff88-dev.github.io/
 
 ![Bench Studio model catalog](docs/bench-studio-models.png)
 
@@ -92,7 +92,7 @@ opens and answers nothing.
 
 ```bash
 # 1. get the code
-git clone https://github.com/inematds/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/bench-studio-br.git
 cd bench-studio-br
 
 # 2. install â€” checks Node, installs dependencies, creates .env, runs the doctor
@@ -171,7 +171,7 @@ npm run set-password        # the password comes BEFORE the port opens
 | [Kling](https://klingai.com) | 26 | plan credits | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | zero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | credits | `KIE_API_KEY` |
-| [inemaimg](https://github.com/inematds/inemaimg) | 2 | zero (your GPU) | a running local server |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) | 2 | zero (your GPU) | a running local server |
 
 Optional but worth it: a [Google AI Studio](https://aistudio.google.com/apikey)
 or [OpenRouter](https://openrouter.ai/keys) key for prompt refinement (without
@@ -200,7 +200,7 @@ answer only `127.0.0.1`.
 node -v
 
 # 1. code and dependencies (node_modules does NOT come with the clone)
-git clone https://github.com/inematds/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/bench-studio-br.git
 cd bench-studio-br
 npm install
 npm run doctor          # Node, npm, git, deps, .env, ports, repo â€” all at once
@@ -255,7 +255,7 @@ node -v && npm -v
 #    (then read the systemd PATH note in "Keep it running")
 
 # 1. code and dependencies
-git clone https://github.com/inematds/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/bench-studio-br.git
 cd bench-studio-br
 
 # 2. install and check every requirement â€” stops on whatever is wrong
@@ -602,7 +602,7 @@ need **one** of the five providers below; everything else is additive.
 | Start the studio, browse the catalog, use MCP | nothing beyond Node |
 | Generate images or video, cheapest useful setup | `AGNES_API_KEY` (free tier, English prompts only) |
 | Generate with the widest catalog | `FAL_KEY` (37 routes, billed in dollars) |
-| Generate on your own GPU | a running [inemaimg](https://github.com/inematds/inemaimg) at `INEMAIMG_URL` |
+| Generate on your own GPU | a running [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) at `ARCKHÉIMG_URL` |
 | Have prompts refined and translated | `GOOGLE_API_KEY` **or** `OPENROUTER_API_KEY` |
 | Use Kling's own route | no key â€” `npm i -g @klingai/cli-global && kling login` |
 
@@ -1101,7 +1101,7 @@ This is a fork of **[promptadvisers/bench-studio-public](https://github.com/prom
 What this fork adds on top of upstream:
 
 - Four extra providers beyond fal â€” **Agnes AI** (zero cost), **kie.ai**,
-  **Kling** (official CLI / OAuth) and **inemaimg** (your own local GPU).
+  **Kling** (official CLI / OAuth) and **ARCKHÉimg** (your own local GPU).
 - An optional **studio password** (scrypt hash) and a LAN-exposure warning.
 - The **Config** screen: which keys are present, where each came from, and what
   it enables â€” without ever sending a secret to the browser.
@@ -1120,4 +1120,4 @@ Bugs in this fork are ours, not upstream's â€” report them here.
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Projeto adaptado da comunidade ARCKHÉ TDS - Marca Arckhe

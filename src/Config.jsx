@@ -11,7 +11,7 @@ export default function Config({ onClose }) {
   const t = useT();
   // O servidor descreve os campos em ingles (e o contrato que o MCP e a skill
   // tambem consomem). A interface prefere a traducao quando existe e cai no
-  // texto do servidor quando o campo e novo — assim um provider adicionado
+  // texto do servidor quando o campo e novo â€” assim um provider adicionado
   // amanha aparece legivel, so que em ingles, em vez de sumir.
   const tr = (key, fallback) => {
     const value = t(key);
@@ -37,7 +37,7 @@ export default function Config({ onClose }) {
   useEffect(() => { load(); }, [load]);
 
   async function save() {
-    // An empty box for a secret means "keep what is there", never "delete it" —
+    // An empty box for a secret means "keep what is there", never "delete it" â€”
     // the box starts empty by design (we never receive the value), so treating
     // empty as a delete would wipe a key on a stray keystroke. Clearing a secret
     // is done in the .env file itself, where the intent is unambiguous.
@@ -94,7 +94,7 @@ export default function Config({ onClose }) {
 
         {/* Publicado COM senha e uma escolha; publicado SEM senha e porta
             aberta. Dizer "sem autenticacao" a quem definiu senha ensina a
-            pessoa a ignorar o aviso — e ai ele nao serve para nada. */}
+            pessoa a ignorar o aviso â€” e ai ele nao serve para nada. */}
         {state?.lan_exposed && !passwordSet && (
           <p className="config-alert danger" role="alert">
             <strong>{t("config.lanTitle")}</strong>{" "}
@@ -230,7 +230,7 @@ function providerOf(key) {
   if (key === "FAL_KEY") return "fal";
   if (key === "AGNES_API_KEY") return "agnes";
   if (key === "KIE_API_KEY") return "kie";
-  if (key === "INEMAIMG_URL") return "inemaimg";
+  if (key === "ARCKHÉIMG_URL") return "ARCKHÉimg";
   return null;
 }
 
@@ -250,7 +250,7 @@ function ConfigField({ field, effect, draft, readOnly, onDraft, onTest, test, li
         <span className="spacer" />
         {field.present ? (
           <span className="config-badge on">
-            {t("config.setBadge")}{field.masked_tail ? ` ${field.masked_tail}` : ""} · {sourceLabel === `config.sources.${field.source}` ? field.source : sourceLabel}
+            {t("config.setBadge")}{field.masked_tail ? ` ${field.masked_tail}` : ""} Â· {sourceLabel === `config.sources.${field.source}` ? field.source : sourceLabel}
           </span>
         ) : field.using_fallback ? (
           <span className="config-badge">{t("config.usingDefault", { value: field.fallback })}</span>
@@ -276,7 +276,7 @@ function ConfigField({ field, effect, draft, readOnly, onDraft, onTest, test, li
         </p>
       )}
       {!test && live && live.available === false && (
-        <p className="config-alert danger">{t("config.unavailableNow", { reason: live.reason })}{live.hint ? ` — ${live.hint}` : ""}</p>
+        <p className="config-alert danger">{t("config.unavailableNow", { reason: live.reason })}{live.hint ? ` â€” ${live.hint}` : ""}</p>
       )}
 
       <div className="config-field-edit">
