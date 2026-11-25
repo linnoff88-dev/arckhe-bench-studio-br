@@ -2,7 +2,7 @@ import React from "react";
 import { LANGS, useI18n } from "./index.jsx";
 
 /**
- * Seletor de idioma. Duas línguas cabem num botão que alterna — menu só
+ * Seletor de idioma. Duas línguas cabem num botêo que alterna — menu só
  * valeria a pena a partir da terceira.
  */
 export default function LangSwitch() {

@@ -47,11 +47,11 @@ const money = (value) => `$${Number(value ?? 0).toFixed(3)}`;
 const PRIORIDADE = ["aspect_ratio", "size", "image_size", "resolution", "duration", "quality"];
 
 const ROTULOS = {
-  aspect_ratio: "Proporção",
+  aspect_ratio: "Proporçêo",
   size: "Tamanho",
   image_size: "Tamanho",
-  resolution: "Resolução",
-  duration: "Duração",
+  resolution: "Resoluçêo",
+  duration: "Duraçêo",
   quality: "Qualidade",
   num_images: "Quantidade",
 };
@@ -224,7 +224,7 @@ function Criar({ models, formats, recents, receita, onDone }) {
     const soReenquadra = format === "reframe" && Boolean(ref);
     if ((!prompt.trim() && !soReenquadra) || !model) return;
     if (format === "reframe" && !ref) {
-      setErro("O modo Mudar proporção reenquadra uma imagem existente: anexe a imagem antes de gerar.");
+      setErro("O modo Mudar proporçêo reenquadra uma imagem existente: anexe a imagem antes de gerar.");
       return;
     }
     if (exigeImagem(model) && !ref) {
@@ -338,7 +338,7 @@ function Criar({ models, formats, recents, receita, onDone }) {
         >
           <b>⇅</b>
           <span>
-            {format === "reframe" ? "Mudando a proporção" : "Mudar proporção da imagem"}
+            {format === "reframe" ? "Mudando a proporçêo" : "Mudar proporçêo da imagem"}
             <i>16:9 ⇄ 9:16 sem cortar — estende a cena</i>
           </span>
         </button>

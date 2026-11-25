@@ -3,7 +3,7 @@ import { sortModels } from "./modelCatalog.js";
 import { useT } from "./i18n/index.jsx";
 
 // O elenco, em fichas. Sem miniatura de amostra: a imagem do proprio modelo nao
-// ajuda a escolher entre 73 deles e enchia a tela de ruido â€” o que decide e
+// ajuda a escolher entre 73 deles e enchia a tela de ruido ê¢â¬â o que decide e
 // nome, provedor, preco e o que o modelo aceita de entrada.
 
 const GROUPS = ["t2i", "i2i", "t2v", "i2v", "r2v"];
@@ -17,10 +17,10 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk }
   const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
 
-  // As opcoes saem do proprio catalogo, com contagem â€” provedor que voce nao tem
+  // As opcoes saem do proprio catalogo, com contagem ê¢â¬â provedor que voce nao tem
   // nao ocupa espaco na barra.
   // Por provedor: quantos existem, quantos estao ligados e se a rota esta
-  // utilizavel. E a unidade natural de decisao â€” quase toda escolha aqui e
+  // utilizavel. E a unidade natural de decisao ê¢â¬â quase toda escolha aqui e
   // "quero ou nao quero este provedor", nao modelo a modelo.
   const providerOptions = useMemo(() => {
     const acc = new Map();
@@ -49,7 +49,7 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk }
   // "Gratuito" aqui e fato apurado, nao rotulo: provedor local ou provedor cujo
   // preco medido e zero. Serve para o atalho de ligar so o que nao cobra.
   // O recorte vale para TODOS os grupos, e e o mesmo conjunto que os atalhos de
-  // curadoria enxergam â€” senao "so os gratuitos" ignoraria o filtro na tela e a
+  // curadoria enxergam ê¢â¬â senao "so os gratuitos" ignoraria o filtro na tela e a
   // pessoa veria um resultado diferente do que pediu.
   const matches = (m) =>
     (provider === "all" || m.provider === provider)
@@ -68,12 +68,12 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk }
   const idsComClasse = (classe) => (catalog.models ?? []).filter((m) => m.cost_class === classe).map((m) => m.id);
   const freeIds = idsComClasse("free");
   const creditIds = idsComClasse("credits");
-  const localIds = (catalog.models ?? []).filter((m) => m.provider === "ARCKHÉimg").map((m) => m.id);
+  const localIds = (catalog.models ?? []).filter((m) => m.provider === "ARCKHêimg").map((m) => m.id);
 
-  // Cada grupo Ã© um INTERRUPTOR, nÃ£o um "sÃ³ isto": clicar em Free liga os
-  // gratuitos sem desligar o resto, e clicar de novo desliga sÃ³ eles. O "sÃ³
-  // isto" de antes escondia uma segunda aÃ§Ã£o (desligar tudo mais) atrÃ¡s de um
-  // rÃ³tulo que nÃ£o a anunciava.
+  // Cada grupo êÂ© um INTERRUPTOR, nêÂ£o um "sêÂ³ isto": clicar em Free liga os
+  // gratuitos sem desligar o resto, e clicar de novo desliga sêÂ³ eles. O "sêÂ³
+  // isto" de antes escondia uma segunda aêÂ§êÂ£o (desligar tudo mais) atrêÂ¡s de um
+  // rêÂ³tulo que nêÂ£o a anunciava.
   const enabledIds = new Set((catalog.models ?? []).filter((m) => m.enabled !== false).map((m) => m.id));
   const allOn = (ids) => ids.length > 0 && ids.every((id) => enabledIds.has(id));
 
@@ -121,7 +121,7 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk }
       </div>
 
       {/* Linha de baixo: achar (saida, status, busca). Os chips de provedor
-          ficam sozinhos na linha de cima â€” sao 5 e ja enchem a largura. */}
+          ficam sozinhos na linha de cima ê¢â¬â sao 5 e ja enchem a largura. */}
       <div className="catalog-filters catalog-filters-find" role="group" aria-label={t("catalog.filterCatalog")}>
         <label className="results-filter">
           <span>{t("catalog.output")}</span>
@@ -225,7 +225,7 @@ export default function ModelWall({ catalog, modelId, onPick, onToggle, onBulk }
                 {onToggle && (
                   // Controle proprio, fora do botao do card: clicar aqui liga ou
                   // desliga e NUNCA navega. Antes isso vivia dentro do card e so
-                  // aparecia num "modo curadoria" â€” quem clicava num card
+                  // aparecia num "modo curadoria" ê¢â¬â quem clicava num card
                   // querendo liga-lo era levado para a tela de criacao.
                   <button
                     type="button"

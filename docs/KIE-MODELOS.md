@@ -1,7 +1,7 @@
 # kie.ai — o que existe lá, e o que este estúdio usa
 
-Levantamento feito em **2026-08-18** contra a documentação viva e a API, e a
-rodada de correção que veio dele. Serve para saber o que existe lá, o que está
+Levantamento feito em **2026-08-18** contra a documentaçêo viva e a API, e a
+rodada de correçêo que veio dele. Serve para saber o que existe lá, o que está
 registrado aqui, e por que a diferença.
 
 Fontes: [kie.ai/market](https://kie.ai/market) (lista oficial),
@@ -14,14 +14,14 @@ da API), e o próprio `server/providers/kie.mjs`.
 
 | | |
 |---|---|
-| Páginas de modelo na documentação | **169** |
+| Páginas de modelo na documentaçêo | **169** |
 | Registradas neste estúdio | **12** (eram 4, e **duas das quatro eram inválidas** — ver auditoria) |
 | Famílias de **vídeo** | 9 (Kling, Wan, Bytedance/Seedance, PixVerse, MiniMax H3, Hailuo, Grok Imagine, HappyHorse, avatares) |
 | Famílias de **imagem** | 12+ (Seedream, Google/Imagen/Nano Banana, Flux-2, Qwen3, GPT Image, Ideogram, Z-Image, Topaz, Recraft, Wan Image…) |
 | Saldo da conta hoje | **538 créditos** (`GET /api/v1/chat/credit`) |
 
-A lista de caminhos é curada à mão — existe listagem
-(`/api/v1/playground/model-paths`, 241 ids), mas ela não traz rota, parâmetros
+A lista de caminhos é curada à mêo — existe listagem
+(`/api/v1/playground/model-paths`, 241 ids), mas ela nêo traz rota, parâmetros
 nem campos de imagem, que é o que o catálogo precisa. Ver "Preço" para o que a
 API do playground **também** entrega e eu tinha dado como inexistente.
 
@@ -31,21 +31,21 @@ API do playground **também** entrega e eu tinha dado como inexistente.
 
 Um `POST /jobs/createTask` com `input` vazio distingue as duas falhas sem
 enfileirar tarefa nem gastar crédito: modelo que **existe** reclama de campo
-(`"prompt is required"`), modelo que **não existe** reclama do nome
+(`"prompt is required"`), modelo que **nêo existe** reclama do nome
 (`"The model name you specified is not supported"`). Rodado nos quatro:
 
 | Registrado antes | Veredito |
 |---|---|
 | `z-image` | ✅ existe |
 | `nano-banana-pro` | ✅ existe |
-| `nano-banana-pro/edit` | ❌ **não existe** — a rota de edição é `google/nano-banana-edit`, e o Nano Banana Pro já aceita imagem no mesmo id |
-| `veo3_fast` | ❌ **não existe em `/jobs/createTask`** — o Veo tem API própria (`POST /api/v1/veo/generate`), que este adapter não fala |
+| `nano-banana-pro/edit` | ❌ **nêo existe** — a rota de ediçêo é `google/nano-banana-edit`, e o Nano Banana Pro já aceita imagem no mesmo id |
+| `veo3_fast` | ❌ **nêo existe em `/jobs/createTask`** — o Veo tem API própria (`POST /api/v1/veo/generate`), que este adapter nêo fala |
 
 Ou seja: metade do catálogo do kie estava quebrada e só falharia na hora de
 gerar, com um 422 genérico. Os dois inválidos saíram; o `veo3_fast` só volta se
 alguém implementar a rota `/veo/*`, que é outro contrato.
 
-Hoje o catálogo é **gerado**, não escrito: `node server/providers/kie_sync.mjs`
+Hoje o catálogo é **gerado**, nêo escrito: `node server/providers/kie_sync.mjs`
 lê o OpenAPI de cada página (`docs.kie.ai/<caminho>.md`), deriva id, parâmetros,
 enums, defaults e campos de imagem, e **valida cada id** com o probe acima antes
 de gravar.
@@ -89,14 +89,14 @@ Três coisas medidas que continuam valendo:
 
 - **`recordInfo` é o polling certo.** O `getTask` que aparece em código antigo
   responde 404.
-- **Referência precisa ser URL pública.** Data URI e caminho local são
+- **Referência precisa ser URL pública.** Data URI e caminho local sêo
   recusados; o upload do próprio estúdio devolve URL pública do storage do fal,
-  então o caminho normal da interface funciona.
+  entêo o caminho normal da interface funciona.
 - **Limite de banda:** 20 novas gerações a cada 10 segundos por conta, ~100
-  tarefas simultâneas. Acima disso é HTTP 429, e o pedido recusado **não** entra
+  tarefas simultâneas. Acima disso é HTTP 429, e o pedido recusado **nêo** entra
   na fila.
 
-**O `model` é quase sempre o caminho da doc, mas não sempre.** `/market/wan/2-7-image-to-video`
+**O `model` é quase sempre o caminho da doc, mas nêo sempre.** `/market/wan/2-7-image-to-video`
 → `wan/2-7-image-to-video`, e até aí tudo bem; mas `/market/pixverse/transition`
 → `pixverse-v6/transition`, `/market/kling/text-to-video` → `kling-2.6/text-to-video`,
 `/market/google/pro-image-to-image` → `nano-banana-pro`. **Registrar de cabeça,
@@ -106,7 +106,7 @@ pelo caminho da URL, erra.** Cada entrada precisa do id que a página declara.
 
 ## Vídeo — o que cada modelo aceita
 
-Campos além de `prompt`. Marquei em **negrito** os que dão **quadro inicial e
+Campos além de `prompt`. Marquei em **negrito** os que dêo **quadro inicial e
 final**, porque é o recurso que a interface já sabe mostrar como dois seletores.
 
 ### Kling (16 páginas)
@@ -195,10 +195,10 @@ duas entradas de uma vaga cada, como foi feito no Kling.
 
 ### Fora do Market: Veo e Sora
 
-Veo **não** está no Market: mora numa API própria, `/veo3-api/*` (Veo 3.1, com
+Veo **nêo** está no Market: mora numa API própria, `/veo3-api/*` (Veo 3.1, com
 endpoints de 1080p e 4K). É por isso que o `kie/veo3_fast` deste estúdio é uma
-entrada manual. **Sora não aparece** em lugar nenhum da documentação hoje —
-se alguém disser que o kie tem Sora, essa afirmação não se sustenta no material
+entrada manual. **Sora nêo aparece** em lugar nenhum da documentaçêo hoje —
+se alguém disser que o kie tem Sora, essa afirmaçêo nêo se sustenta no material
 público de hoje. Suno (música) também tem API própria, `/suno-api/*`, com 47
 páginas.
 
@@ -233,13 +233,13 @@ páginas.
 Há ainda uma prateleira de **texto** no mesmo Market (Claude, GPT-5.x, Gemini,
 Grok) e de **áudio** (ElevenLabs, Gemini TTS). Fora do escopo do estúdio, que é
 imagem e vídeo — mas anotado, porque explica por que a contagem de "modelos do
-kie" que você vê por aí é tão alta.
+kie" que você vê por aí é têo alta.
 
 ---
 
 ## Preço: o que existe, e o que eu tinha errado
 
-**Correção.** Na primeira versão deste documento eu escrevi que não havia API de
+**Correçêo.** Na primeira versêo deste documento eu escrevi que nêo havia API de
 listagem nem de preço. Havia as duas, atrás da API do playground — as mesmas que
 a página `kie.ai/pricing` consome no navegador:
 
@@ -265,7 +265,7 @@ O preço é **por grupo, e parcial**: dos 99 grupos, só **9** trazem valor. Est
 
 ### A descoberta que vale mais que a tabela
 
-Cada linha traz **dólar e crédito juntos**, e a razão bate em todas:
+Cada linha traz **dólar e crédito juntos**, e a razêo bate em todas:
 
 ```
 0,004/0,8 = 0,00500      0,09/18 = 0,00500      0,15/30 = 0,00500
@@ -275,12 +275,12 @@ Cada linha traz **dólar e crédito juntos**, e a razão bate em todas:
 
 **US$ 0,005 por crédito**, publicado pelo próprio kie. Isso resolve um limite
 antigo do adapter: o consumo em créditos já era **medido** (delta de saldo antes
-e depois de cada geração), mas virava um dólar estimado porque a taxa não era
+e depois de cada geraçêo), mas virava um dólar estimado porque a taxa nêo era
 conhecida. Agora o custo real registrado no ledger é `créditos medidos × 0,005`,
-com confiança **verificada** — sem inventar conversão, que era exatamente o que
-o código se recusava a fazer, e com razão, enquanto a taxa não existia.
+com confiança **verificada** — sem inventar conversêo, que era exatamente o que
+o código se recusava a fazer, e com razêo, enquanto a taxa nêo existia.
 
-O `quote` **antes** de rodar continua sendo estimativa quando o grupo não tem
+O `quote` **antes** de rodar continua sendo estimativa quando o grupo nêo tem
 preço publicado; o rótulo diz qual é qual (`published (kie)` × `estimated`).
 
 ---
@@ -299,27 +299,27 @@ Três arquivos, nesta ordem:
 
 **Corrigido junto com esta rodada:** o adapter empacotava tudo em
 `input.image_urls`, cortado em duas referências, e mandava `aspect_ratio: "16:9"`
-em toda geração. Isso quebraria metade dos modelos acima — cada família batiza o
+em toda geraçêo. Isso quebraria metade dos modelos acima — cada família batiza o
 campo do seu jeito (`first_frame_url`, `first_frame_image_url`, `image_input`,
 `input_urls`) e nem todas conhecem `aspect_ratio`. Agora o adapter monta o corpo
 a partir do que o **modelo declara** no registry: cada imagem vai no seu campo,
-com o teto do próprio campo, e parâmetro que o modelo não declara não é
+com o teto do próprio campo, e parâmetro que o modelo nêo declara nêo é
 enviado.
 
 ---
 
 ## O que ficou de fora, e por quê
 
-Registrados nesta rodada: os cinco primeiros da recomendação original. Fora:
+Registrados nesta rodada: os cinco primeiros da recomendaçêo original. Fora:
 
 - **`topaz/video-upscale`, `recraft/remove-background`, `grok-imagine/extend`** —
-  são utilitários que recebem **vídeo** ou funcionam sem prompt. O estúdio hoje
-  monta toda geração em torno de um prompt e de anexos de imagem; encaixá-los
+  sêo utilitários que recebem **vídeo** ou funcionam sem prompt. O estúdio hoje
+  monta toda geraçêo em torno de um prompt e de anexos de imagem; encaixá-los
   exige mais que uma entrada no catálogo.
 - **Avatares (`kling/ai-avatar-*`, `omnihuman-1-5`, `infinitalk/from-audio`)** —
-  precisam de `audio_url`, e o fluxo de anexo de áudio não existe aqui.
+  precisam de `audio_url`, e o fluxo de anexo de áudio nêo existe aqui.
 - **Veo** — API própria, outro contrato.
-- **O restante dos 169** — a maioria é variação de família já coberta (Seedream
+- **O restante dos 169** — a maioria é variaçêo de família já coberta (Seedream
   3/4/4.5/5-lite, Wan 2.5/2.6, Kling 2.1/2.5/2.6, Hailuo 02, HappyHorse). Cada
   novo é uma linha em `CATALOGO` no `kie_sync.mjs` e um preço estimado; o resto
   o gerador faz.

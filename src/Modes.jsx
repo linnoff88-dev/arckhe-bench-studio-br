@@ -5,7 +5,7 @@ import { useT } from "./i18n/index.jsx";
 //
 // Um modo é duas coisas:
 //   1. o BRIEF — o texto que entra no refinador quando o modo está ativo. É ele
-//      que faz "UGC ad" soar como anúncio de criador e não como comercial;
+//      que faz "UGC ad" soar como anúncio de criador e nêo como comercial;
 //   2. os SUBMODOS — os seletores opcionais (Creator, Setting, Beat, Camera no
 //      UGC). O que você escolhe neles vira "Creative direction: ..." no fim do
 //      prompt.
