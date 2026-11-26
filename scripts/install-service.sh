@@ -75,7 +75,7 @@ fi
 
 UNIT="[Unit]
 Description=Bench Studio
-Documentation=https://github.com/inematds/bench-studio-br
+Documentation=https://github.com/linnoff88-dev/bench-studio-br
 After=network-online.target
 Wants=network-online.target
 
