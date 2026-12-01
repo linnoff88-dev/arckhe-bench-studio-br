@@ -24,7 +24,7 @@ internos estêÂ¡n en **[docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md)**.
 
 ## ê°Å¸ââ GuêÂ­a de uso
 
-GuêÂ­a completa en portuguêÂ©s (landing + paso a paso): **https://linnoff88-dev.github.io/
+GuêÂ­a completa en portuguêÂ©s (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-bench-studio-br/
 
 ![Bench Studio model catalog](docs/bench-studio-models.png)
 
@@ -94,7 +94,7 @@ que se abre pero no responde a nada.
 
 ```bash
 # 1. obtener el cêÂ³digo
-git clone https://github.com/linnoff88-dev/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-br.git
 cd bench-studio-br
 
 # 2. instalar ê¢â¬â comprueba Node, instala dependencias, crea .env y ejecuta el doctor
@@ -202,7 +202,7 @@ ambos puertos responden solo en `127.0.0.1`.
 node -v
 
 # 1. cêÂ³digo y dependencias (el clon NO incluye node_modules)
-git clone https://github.com/linnoff88-dev/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-br.git
 cd bench-studio-br
 npm install
 npm run doctor          # Node, npm, git, dependencias, .env, puertos, repo ê¢â¬â todo de una vez
@@ -257,7 +257,7 @@ node -v && npm -v
 #    (despuêÂ©s lee la nota sobre PATH de systemd en "Mantenerlo en ejecuciêÂ³n")
 
 # 1. cêÂ³digo y dependencias
-git clone https://github.com/linnoff88-dev/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-br.git
 cd bench-studio-br
 
 # 2. instalar y comprobar todos los requisitos ê¢â¬â se detiene ante cualquier problema

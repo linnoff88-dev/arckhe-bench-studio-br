@@ -24,7 +24,7 @@ works this way lives in **[docs/ABOUT.md](docs/ABOUT.md)**; the internals are in
 
 ## ê°Å¸ââ User guide
 
-Complete guide in Portuguese (landing page + step-by-step): **https://linnoff88-dev.github.io/
+Complete guide in Portuguese (landing page + step-by-step): **https://linnoff88-dev.github.io/arckhe-bench-studio-br/
 
 ![Bench Studio model catalog](docs/bench-studio-models.png)
 
@@ -92,7 +92,7 @@ opens and answers nothing.
 
 ```bash
 # 1. get the code
-git clone https://github.com/linnoff88-dev/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-br.git
 cd bench-studio-br
 
 # 2. install ê¢â¬â checks Node, installs dependencies, creates .env, runs the doctor
@@ -200,7 +200,7 @@ answer only `127.0.0.1`.
 node -v
 
 # 1. code and dependencies (node_modules does NOT come with the clone)
-git clone https://github.com/linnoff88-dev/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-br.git
 cd bench-studio-br
 npm install
 npm run doctor          # Node, npm, git, deps, .env, ports, repo ê¢â¬â all at once
@@ -255,7 +255,7 @@ node -v && npm -v
 #    (then read the systemd PATH note in "Keep it running")
 
 # 1. code and dependencies
-git clone https://github.com/linnoff88-dev/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-br.git
 cd bench-studio-br
 
 # 2. install and check every requirement ê¢â¬â stops on whatever is wrong

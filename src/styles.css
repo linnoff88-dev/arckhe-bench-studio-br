@@ -1809,7 +1809,7 @@ p { text-wrap: pretty; }
   position: sticky; bottom: 0; z-index: 5;
   display: flex; align-items: center; gap: 10px;
   margin: 4px -12px -8px; padding: 14px 12px;
-  background: linear-gradient(to top, var(--panel, #14141b) 72%, transparent);
+  background: linear-gradient(to top, var(--panel, #14141f) 72%, transparent);
   border-top: 1px solid var(--line, rgba(255,255,255,.1));
 }
 .modes-editing-label { margin-left: auto; font-size: 12px; opacity: .6; }
