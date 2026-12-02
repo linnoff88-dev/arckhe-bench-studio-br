@@ -171,7 +171,7 @@ npm run set-password        # the password comes BEFORE the port opens
 | [Kling](https://klingai.com) | 26 | plan credits | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | zero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | credits | `KIE_API_KEY` |
-| [ARCKHêimg](https://github.com/linnoff88-dev/ARCKHêimg) | 2 | zero (your GPU) | a running local server |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) | 2 | zero (your GPU) | a running local server |
 
 Optional but worthwhile: a [Google AI Studio](https://aistudio.google.com/apikey)
 or [OpenRouter](https://openrouter.ai/keys) key for prompt refinement (without
@@ -602,7 +602,7 @@ need **one** of the five providers below; everything else is additive.
 | Start the studio, browse the catalog, use MCP | nothing beyond Node |
 | Generate images or video, cheapest useful setup | `AGNES_API_KEY` (free tier, English prompts only) |
 | Generate with the widest catalog | `FAL_KEY` (37 routes, billed in dollars) |
-| Generate on your own GPU | a running [ARCKHêimg](https://github.com/linnoff88-dev/ARCKHêimg) at `ARCKHêIMG_URL` |
+| Generate on your own GPU | a running [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) at `ARCKHÉIMG_URL` |
 | Have prompts refined and translated | `GOOGLE_API_KEY` **or** `OPENROUTER_API_KEY` |
 | Use Kling's own route | no key ê¢â¬â `npm i -g @klingai/cli-global && kling login` |
 
@@ -1101,7 +1101,7 @@ This is a fork of **[promptadvisers/bench-studio-public](https://github.com/prom
 What this fork adds on top of upstream:
 
 - Four extra providers beyond fal ê¢â¬â **Agnes AI** (zero cost), **kie.ai**,
-  **Kling** (official CLI / OAuth), and **ARCKHêimg** (your own local GPU).
+  **Kling** (official CLI / OAuth), and **ARCKHÉimg** (your own local GPU).
 - An optional **studio password** (scrypt hash) and a LAN-exposure warning.
 - The **Config** screen: which keys are present, where each came from, and what
   it enables ê¢â¬â without ever sending a secret to the browser.

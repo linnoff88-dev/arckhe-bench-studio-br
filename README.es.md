@@ -173,7 +173,7 @@ npm run set-password        # la contraseêÂ±a va ANTES de abrir el puerto
 | [Kling](https://klingai.com) | 26 | crêÂ©ditos del plan | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | cero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | crêÂ©ditos | `KIE_API_KEY` |
-| [ARCKHêimg](https://github.com/linnoff88-dev/ARCKHêimg) | 2 | cero (tu GPU) | un servidor local en ejecuciêÂ³n |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) | 2 | cero (tu GPU) | un servidor local en ejecuciêÂ³n |
 
 Opcional, pero vale la pena: una clave de [Google AI Studio](https://aistudio.google.com/apikey)
 o [OpenRouter](https://openrouter.ai/keys) para refinar prompts (sin una,
@@ -612,7 +612,7 @@ necesitas **uno** de estos cinco proveedores; todo lo demêÂ¡s es complement
 | Iniciar el estudio, explorar el catêÂ¡logo y usar MCP | solo Node |
 | Generar imêÂ¡genes o video con la configuraciêÂ³n êÂºtil mêÂ¡s econêÂ³mica | `AGNES_API_KEY` (nivel gratuito; solo prompts en inglêÂ©s) |
 | Generar con el catêÂ¡logo mêÂ¡s amplio | `FAL_KEY` (37 rutas, facturaciêÂ³n en dêÂ³lares) |
-| Generar en tu propia GPU | un [ARCKHêimg](https://github.com/linnoff88-dev/ARCKHêimg) activo en `ARCKHêIMG_URL` |
+| Generar en tu propia GPU | un [ARCKHÉimg](https://github.com/linnoff88-dev/ARCKHÉimg) activo en `ARCKHÉIMG_URL` |
 | Refinar y traducir prompts | `GOOGLE_API_KEY` **o** `OPENROUTER_API_KEY` |
 | Usar la ruta propia de Kling | ninguna clave: `npm i -g @klingai/cli-global && kling login` |
 
@@ -1125,7 +1125,7 @@ Este es un fork de **[promptadvisers/bench-studio-public](https://github.com/pro
 Este fork agrega lo siguiente al proyecto original:
 
 - Cuatro proveedores adicionales a fal: **Agnes AI** (costo cero), **kie.ai**,
-  **Kling** (CLI oficial / OAuth) e **ARCKHêimg** (tu propia GPU local).
+  **Kling** (CLI oficial / OAuth) e **ARCKHÉimg** (tu propia GPU local).
 - Una **contraseêÂ±a opcional para el estudio** (hash scrypt) y una advertencia
   sobre la exposiciêÂ³n en la LAN.
 - La pantalla **Config**: quêÂ© claves estêÂ¡n presentes, de dêÂ³nde proviene cada una
