@@ -433,7 +433,7 @@ tarde ê¢â¬â no meio da geraêÂ§êÂ£o, com mensagem genêÂ�
   "Plan credits" e nunca declarado: `ReferenceError` no render, React desmonta a
   êÂ¡rvore e a pêÂ¡gina fica preta ê¢â¬â nêÂ£o sêÂ³ o catêÂ¡logo, o app todo. `freeIds` e
   `creditIds` agora saem de `cost_class`, derivado do adapter, em vez da lista
-  fixa `["agnes","ARCKHêimg"]` que tinha ficado para trêÂ¡s na interface.
+  fixa `["agnes","ARCKHÉimg"]` que tinha ficado para trêÂ¡s na interface.
 - **O `.env` do projeto nunca era lido.** O servidor sêÂ³ carregava `~/.env`,
   embora `.env.example` sempre tenha documentado a precedêÂªncia com o arquivo do
   projeto no meio. Quem copiava o exemplo para `.env` nêÂ£o via efeito nenhum.
@@ -483,5 +483,5 @@ tarde ê¢â¬â no meio da geraêÂ§êÂ£o, com mensagem genêÂ�
 ## 1.0.0
 
 Primeira versêÂ£o desta linha: camada de providers (fal, Agnes, KIE, Kling,
-ARCKHêimg), aba de modos, curadoria de catêÂ¡logo, construtor com motor escolhêÂ­vel
+ARCKHÉimg), aba de modos, curadoria de catêÂ¡logo, construtor com motor escolhêÂ­vel
 e cadeia de refino de prompt com fallback.
