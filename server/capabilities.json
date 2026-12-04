@@ -1397,7 +1397,7 @@
       "primary_image_field": null,
       "image_arity": null,
       "prompt_profile": true,
-      "researched_input_evidence": "ReferêÂªncias preservam estilo e composiêÂ§êÂ£o, mas NêÆO travam identidade de personagem com uma êÂºnica imagem (o rosto muda). Com duas, a identidade melhora muito. Teto êÂºtil: 2 (com 5 a saêÂ­da vira confete de pixels e o prompt êÂ© ignorado). Limite de 10 MB por imagem de entrada, entêÂ£o uma saêÂ­da 4K nêÂ£o serve como referêÂªncia depois.",
+      "researched_input_evidence": "Referências preservam estilo e composição, mas NÃO travam identidade de personagem com uma única imagem (o rosto muda). Com duas, a identidade melhora muito. Teto útil: 2 (com 5 a saída vira confete de pixels e o prompt é ignorado). Limite de 10 MB por imagem de entrada, então uma saída 4K não serve como referência depois.",
       "confidence": "schema-reports-no-media-input"
     },
     {
@@ -1413,7 +1413,7 @@
           "role": "reference",
           "arity": "multiple",
           "required": true,
-          "description": "Ate 2 referencias (URL publica ou data URI base64). MEDIDO: 2 e o teto util ê¢â¬â 5 destroem a saida (confete de pixels) e o prompt passa a ser ignorado. Preserva estilo e composicao; com 1 ref a identidade do personagem NAO trava (o rosto muda), com 2 melhora muito.",
+          "description": "Ate 2 referencias (URL publica ou data URI base64). MEDIDO: 2 e o teto util — 5 destroem a saida (confete de pixels) e o prompt passa a ser ignorado. Preserva estilo e composicao; com 1 ref a identidade do personagem NAO trava (o rosto muda), com 2 melhora muito.",
           "accepted_type": "array",
           "item_type": null,
           "limits": {
@@ -1438,7 +1438,7 @@
       "primary_image_field": "image",
       "image_arity": "multiple",
       "prompt_profile": true,
-      "researched_input_evidence": "Idem ao modelo t2i: 2 referêÂªncias êÂ© o teto êÂºtil; identidade sêÂ³ fica estêÂ¡vel com duas.",
+      "researched_input_evidence": "Idem ao modelo t2i: 2 referências é o teto útil; identidade só fica estável com duas.",
       "confidence": "schema-supported"
     },
     {
@@ -1468,7 +1468,7 @@
           "role": "reference",
           "arity": "multiple",
           "required": true,
-          "description": "1 imagem = video de imagem unica (o parametro `mode` e OMITIDO; medido contra a API viva em 2026-08-16 ê¢â¬â a doc antiga falava em `ti2vid`, que hoje devolve 400). 2 imagens = modo `keyframes` A->B, que interpola de verdade e mantem o personagem consistente no movimento. Base64 funciona (a doc afirma exigir URL publica ê¢â¬â medido como falso).",
+          "description": "1 imagem = video de imagem unica (o parametro `mode` e OMITIDO; medido contra a API viva em 2026-08-16 — a doc antiga falava em `ti2vid`, que hoje devolve 400). 2 imagens = modo `keyframes` A->B, que interpola de verdade e mantem o personagem consistente no movimento. Base64 funciona (a doc afirma exigir URL publica — medido como falso).",
           "accepted_type": "array",
           "item_type": null,
           "limits": {
@@ -1493,7 +1493,7 @@
       "primary_image_field": "image",
       "image_arity": "multiple",
       "prompt_profile": true,
-      "researched_input_evidence": "1 imagem = vêÂ­deo de imagem êÂºnica (movimento sutil, deriva menos). 2 imagens = modo keyframes A->B. Base64 funciona apesar de a doc afirmar que exige URL pêÂºblica.",
+      "researched_input_evidence": "1 imagem = vídeo de imagem única (movimento sutil, deriva menos). 2 imagens = modo keyframes A->B. Base64 funciona apesar de a doc afirmar que exige URL pública.",
       "confidence": "schema-supported"
     },
     {
@@ -1553,7 +1553,7 @@
     },
     {
       "model_id": "kie/z-image",
-      "label": "Z-Image êÂ· via kie.ai",
+      "label": "Z-Image · via kie.ai",
       "vendor": "kie.ai",
       "output": "image",
       "lane": "t2i",
@@ -1567,7 +1567,7 @@
     },
     {
       "model_id": "kie/nano-banana-2",
-      "label": "Nano Banana 2 êÂ· via kie.ai",
+      "label": "Nano Banana 2 · via kie.ai",
       "vendor": "kie.ai",
       "output": "image",
       "lane": "t2i",
@@ -1578,7 +1578,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "Imagens de referêÂªncia (URL pêÂºblica).",
+          "description": "Imagens de referência (URL pública).",
           "accepted_type": "array",
           "item_type": null,
           "limits": {
@@ -1608,7 +1608,7 @@
     },
     {
       "model_id": "kie/nano-banana-pro",
-      "label": "Nano Banana Pro êÂ· via kie.ai",
+      "label": "Nano Banana Pro · via kie.ai",
       "vendor": "kie.ai",
       "output": "image",
       "lane": "i2i",
@@ -1619,7 +1619,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "Imagens de referêÂªncia (URL pêÂºblica).",
+          "description": "Imagens de referência (URL pública).",
           "accepted_type": "array",
           "item_type": null,
           "limits": {
@@ -1649,7 +1649,7 @@
     },
     {
       "model_id": "kie/google/nano-banana-edit",
-      "label": "Nano Banana edit êÂ· via kie.ai",
+      "label": "Nano Banana edit · via kie.ai",
       "vendor": "kie.ai",
       "output": "image",
       "lane": "i2i",
@@ -1660,7 +1660,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "Imagens de referêÂªncia (URL pêÂºblica).",
+          "description": "Imagens de referência (URL pública).",
           "accepted_type": "array",
           "item_type": null,
           "limits": {
@@ -1690,7 +1690,7 @@
     },
     {
       "model_id": "kie/seedream/5-pro-image-to-image",
-      "label": "Seedream 5 Pro edit êÂ· via kie.ai",
+      "label": "Seedream 5 Pro edit · via kie.ai",
       "vendor": "kie.ai",
       "output": "image",
       "lane": "i2i",
@@ -1701,7 +1701,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "Imagens de referêÂªncia (URL pêÂºblica).",
+          "description": "Imagens de referência (URL pública).",
           "accepted_type": "array",
           "item_type": null,
           "limits": {
@@ -1731,7 +1731,7 @@
     },
     {
       "model_id": "kie/flux-2/flex-image-to-image",
-      "label": "FLUX.2 flex edit êÂ· via kie.ai",
+      "label": "FLUX.2 flex edit · via kie.ai",
       "vendor": "kie.ai",
       "output": "image",
       "lane": "i2i",
@@ -1742,7 +1742,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "Imagens de referêÂªncia (URL pêÂºblica).",
+          "description": "Imagens de referência (URL pública).",
           "accepted_type": "array",
           "item_type": null,
           "limits": {
@@ -1772,7 +1772,7 @@
     },
     {
       "model_id": "kie/wan/2-7-image-to-video",
-      "label": "Wan 2.7 i2v êÂ· via kie.ai",
+      "label": "Wan 2.7 i2v · via kie.ai",
       "vendor": "kie.ai",
       "output": "video",
       "lane": "i2v",
@@ -1837,7 +1837,7 @@
     },
     {
       "model_id": "kie/bytedance/seedance-2-fast",
-      "label": "Seedance 2 fast êÂ· via kie.ai",
+      "label": "Seedance 2 fast · via kie.ai",
       "vendor": "kie.ai",
       "output": "video",
       "lane": "i2v",
@@ -1848,7 +1848,7 @@
           "role": "source",
           "arity": "single",
           "required": true,
-          "description": "Imagem em que o vêÂ­deo comeêÂ§a.",
+          "description": "Imagem em que o vídeo começa.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -1872,7 +1872,7 @@
           "role": "source",
           "arity": "single",
           "required": false,
-          "description": "Imagem em que o vêÂ­deo termina.",
+          "description": "Imagem em que o vídeo termina.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -1896,7 +1896,7 @@
           "role": "source",
           "arity": "multiple",
           "required": false,
-          "description": "Imagens de referêÂªncia (URL pêÂºblica).",
+          "description": "Imagens de referência (URL pública).",
           "accepted_type": "array",
           "item_type": null,
           "limits": {
@@ -1926,7 +1926,7 @@
     },
     {
       "model_id": "kie/pixverse-v6/transition",
-      "label": "PixVerse V6 transiêÂ§êÂ£o êÂ· via kie.ai",
+      "label": "PixVerse V6 transição · via kie.ai",
       "vendor": "kie.ai",
       "output": "video",
       "lane": "i2v",
@@ -1937,7 +1937,7 @@
           "role": "source",
           "arity": "single",
           "required": true,
-          "description": "Imagem em que o vêÂ­deo comeêÂ§a.",
+          "description": "Imagem em que o vídeo começa.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -1961,7 +1961,7 @@
           "role": "source",
           "arity": "single",
           "required": false,
-          "description": "Imagem em que o vêÂ­deo termina.",
+          "description": "Imagem em que o vídeo termina.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -1991,7 +1991,7 @@
     },
     {
       "model_id": "kie/minimax-h3/image-to-video",
-      "label": "MiniMax H3 i2v êÂ· via kie.ai",
+      "label": "MiniMax H3 i2v · via kie.ai",
       "vendor": "kie.ai",
       "output": "video",
       "lane": "i2v",
@@ -2002,7 +2002,7 @@
           "role": "source",
           "arity": "single",
           "required": true,
-          "description": "Imagem em que o vêÂ­deo comeêÂ§a.",
+          "description": "Imagem em que o vídeo começa.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2026,7 +2026,7 @@
           "role": "source",
           "arity": "single",
           "required": false,
-          "description": "Imagem em que o vêÂ­deo termina.",
+          "description": "Imagem em que o vídeo termina.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2056,7 +2056,7 @@
     },
     {
       "model_id": "kie/hailuo/2-3-image-to-video-pro",
-      "label": "Hailuo 2.3 Pro i2v êÂ· via kie.ai",
+      "label": "Hailuo 2.3 Pro i2v · via kie.ai",
       "vendor": "kie.ai",
       "output": "video",
       "lane": "i2v",
@@ -2067,7 +2067,7 @@
           "role": "source",
           "arity": "single",
           "required": true,
-          "description": "Imagem em que o vêÂ­deo comeêÂ§a.",
+          "description": "Imagem em que o vídeo começa.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2097,7 +2097,7 @@
     },
     {
       "model_id": "kie/kling/v3-turbo-image-to-video",
-      "label": "Kling v3 turbo i2v êÂ· via kie.ai",
+      "label": "Kling v3 turbo i2v · via kie.ai",
       "vendor": "kie.ai",
       "output": "video",
       "lane": "i2v",
@@ -2108,7 +2108,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "Imagens de referêÂªncia (URL pêÂºblica).",
+          "description": "Imagens de referência (URL pública).",
           "accepted_type": "array",
           "item_type": null,
           "limits": {
@@ -2138,7 +2138,7 @@
     },
     {
       "model_id": "kling/kling-video-v2_5",
-      "label": "Kling v2.5 êÂ· via Kling",
+      "label": "Kling v2.5 · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "t2v",
@@ -2152,7 +2152,7 @@
     },
     {
       "model_id": "kling/kling-video-v2_6",
-      "label": "Kling v2.6 êÂ· via Kling",
+      "label": "Kling v2.6 · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "t2v",
@@ -2166,7 +2166,7 @@
     },
     {
       "model_id": "kling/kling-video-o1",
-      "label": "Kling o1 êÂ· via Kling",
+      "label": "Kling o1 · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "t2v",
@@ -2180,7 +2180,7 @@
     },
     {
       "model_id": "kling/kling-video-v3_0_omni",
-      "label": "Kling v3.0.omni êÂ· via Kling",
+      "label": "Kling v3.0.omni · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "t2v",
@@ -2194,7 +2194,7 @@
     },
     {
       "model_id": "kling/kling-video-v3_0",
-      "label": "Kling v3.0 êÂ· via Kling",
+      "label": "Kling v3.0 · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "t2v",
@@ -2208,7 +2208,7 @@
     },
     {
       "model_id": "kling/kling-video-v3_0_turbo",
-      "label": "Kling v3.0.turbo êÂ· via Kling",
+      "label": "Kling v3.0.turbo · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "t2v",
@@ -2222,7 +2222,7 @@
     },
     {
       "model_id": "kling/kling-video-v2_5/i2v",
-      "label": "Kling v2.5 i2v êÂ· via Kling",
+      "label": "Kling v2.5 i2v · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "i2v",
@@ -2233,7 +2233,7 @@
           "role": "source",
           "arity": "single",
           "required": true,
-          "description": "Imagem em que o vêÂ­deo comeêÂ§a. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Imagem em que o vídeo começa. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2257,7 +2257,7 @@
           "role": "source",
           "arity": "single",
           "required": false,
-          "description": "Imagem em que o vêÂ­deo termina. Opcional: sem ela o modelo anima sêÂ³ a partir da primeira.",
+          "description": "Imagem em que o vídeo termina. Opcional: sem ela o modelo anima só a partir da primeira.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2287,7 +2287,7 @@
     },
     {
       "model_id": "kling/kling-video-v2_6/i2v",
-      "label": "Kling v2.6 i2v êÂ· via Kling",
+      "label": "Kling v2.6 i2v · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "i2v",
@@ -2298,7 +2298,7 @@
           "role": "source",
           "arity": "single",
           "required": true,
-          "description": "Imagem em que o vêÂ­deo comeêÂ§a. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Imagem em que o vídeo começa. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2322,7 +2322,7 @@
           "role": "source",
           "arity": "single",
           "required": false,
-          "description": "Imagem em que o vêÂ­deo termina. Opcional: sem ela o modelo anima sêÂ³ a partir da primeira.",
+          "description": "Imagem em que o vídeo termina. Opcional: sem ela o modelo anima só a partir da primeira.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2352,7 +2352,7 @@
     },
     {
       "model_id": "kling/kling-video-o1/i2v",
-      "label": "Kling o1 i2v êÂ· via Kling",
+      "label": "Kling o1 i2v · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "i2v",
@@ -2363,7 +2363,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "AtêÂ© 7 imagens de referêÂªncia. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Até 7 imagens de referência. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2393,7 +2393,7 @@
     },
     {
       "model_id": "kling/kling-video-v3_0_omni/i2v",
-      "label": "Kling v3.0.omni i2v êÂ· via Kling",
+      "label": "Kling v3.0.omni i2v · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "i2v",
@@ -2404,7 +2404,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "AtêÂ© 7 imagens de referêÂªncia. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Até 7 imagens de referência. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2434,7 +2434,7 @@
     },
     {
       "model_id": "kling/kling-video-v3_0/i2v",
-      "label": "Kling v3.0 i2v êÂ· via Kling",
+      "label": "Kling v3.0 i2v · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "i2v",
@@ -2445,7 +2445,7 @@
           "role": "source",
           "arity": "single",
           "required": true,
-          "description": "Imagem em que o vêÂ­deo comeêÂ§a. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Imagem em que o vídeo começa. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2469,7 +2469,7 @@
           "role": "source",
           "arity": "single",
           "required": false,
-          "description": "Imagem em que o vêÂ­deo termina. Opcional: sem ela o modelo anima sêÂ³ a partir da primeira.",
+          "description": "Imagem em que o vídeo termina. Opcional: sem ela o modelo anima só a partir da primeira.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2499,7 +2499,7 @@
     },
     {
       "model_id": "kling/kling-video-v3_0_turbo/i2v",
-      "label": "Kling v3.0.turbo i2v êÂ· via Kling",
+      "label": "Kling v3.0.turbo i2v · via Kling",
       "vendor": "Kuaishou",
       "output": "video",
       "lane": "i2v",
@@ -2510,7 +2510,7 @@
           "role": "source",
           "arity": "single",
           "required": true,
-          "description": "Imagem em que o vêÂ­deo comeêÂ§a. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Imagem em que o vídeo começa. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2540,7 +2540,7 @@
     },
     {
       "model_id": "kling/gemini-3.1-flash-image",
-      "label": "gemini-3.1-flash-image êÂ· via Kling",
+      "label": "gemini-3.1-flash-image · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "t2i",
@@ -2554,7 +2554,7 @@
     },
     {
       "model_id": "kling/gpt-image-2",
-      "label": "gpt-image-2 êÂ· via Kling",
+      "label": "gpt-image-2 · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "t2i",
@@ -2568,7 +2568,7 @@
     },
     {
       "model_id": "kling/gemini-3-pro-image",
-      "label": "gemini-3-pro-image êÂ· via Kling",
+      "label": "gemini-3-pro-image · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "t2i",
@@ -2582,7 +2582,7 @@
     },
     {
       "model_id": "kling/kling-image-v3_0_omni",
-      "label": "Kling v3.0.omni êÂ· via Kling",
+      "label": "Kling v3.0.omni · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "t2i",
@@ -2596,7 +2596,7 @@
     },
     {
       "model_id": "kling/kling-image-o1",
-      "label": "Kling o1 êÂ· via Kling",
+      "label": "Kling o1 · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "t2i",
@@ -2610,7 +2610,7 @@
     },
     {
       "model_id": "kling/kling-image-v3_0",
-      "label": "Kling v3.0 êÂ· via Kling",
+      "label": "Kling v3.0 · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "t2i",
@@ -2624,7 +2624,7 @@
     },
     {
       "model_id": "kling/kling-image-v2_1",
-      "label": "Kling v2.1 êÂ· via Kling",
+      "label": "Kling v2.1 · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "t2i",
@@ -2638,7 +2638,7 @@
     },
     {
       "model_id": "kling/gemini-3.1-flash-image/edit",
-      "label": "gemini-3.1-flash-image edit êÂ· via Kling",
+      "label": "gemini-3.1-flash-image edit · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "i2i",
@@ -2649,7 +2649,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "AtêÂ© 10 imagens de referêÂªncia. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Até 10 imagens de referência. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2679,7 +2679,7 @@
     },
     {
       "model_id": "kling/gpt-image2/edit",
-      "label": "gpt-image2 edit êÂ· via Kling",
+      "label": "gpt-image2 edit · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "i2i",
@@ -2690,7 +2690,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "AtêÂ© 10 imagens de referêÂªncia. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Até 10 imagens de referência. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2720,7 +2720,7 @@
     },
     {
       "model_id": "kling/gemini-3-pro-image/edit",
-      "label": "gemini-3-pro-image edit êÂ· via Kling",
+      "label": "gemini-3-pro-image edit · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "i2i",
@@ -2731,7 +2731,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "AtêÂ© 2 imagens de referêÂªncia. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Até 2 imagens de referência. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2761,7 +2761,7 @@
     },
     {
       "model_id": "kling/kling-image-v3_0_omni/edit",
-      "label": "Kling v3.0.omni edit êÂ· via Kling",
+      "label": "Kling v3.0.omni edit · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "i2i",
@@ -2772,7 +2772,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "AtêÂ© 10 imagens de referêÂªncia. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Até 10 imagens de referência. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2802,7 +2802,7 @@
     },
     {
       "model_id": "kling/kling-image-o1/edit",
-      "label": "Kling o1 edit êÂ· via Kling",
+      "label": "Kling o1 edit · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "i2i",
@@ -2813,7 +2813,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "AtêÂ© 10 imagens de referêÂªncia. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Até 10 imagens de referência. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2843,7 +2843,7 @@
     },
     {
       "model_id": "kling/kling-image-v3_0/edit",
-      "label": "Kling v3.0 edit êÂ· via Kling",
+      "label": "Kling v3.0 edit · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "i2i",
@@ -2854,7 +2854,7 @@
           "role": "source",
           "arity": "multiple",
           "required": true,
-          "description": "AtêÂ© 10 imagens de referêÂªncia. O CLI aceita URL pêÂºblica ou caminho local e faz o upload sozinho.",
+          "description": "Até 10 imagens de referência. O CLI aceita URL pública ou caminho local e faz o upload sozinho.",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
@@ -2884,7 +2884,7 @@
     },
     {
       "model_id": "kling/kling-image-v2_1/edit",
-      "label": "Kling v2.1 edit êÂ· via Kling",
+      "label": "Kling v2.1 edit · via Kling",
       "vendor": "Kuaishou",
       "output": "image",
       "lane": "i2i",
@@ -2895,7 +2895,7 @@
           "role": "source",
           "arity": "single",
           "required": true,
-          "description": "Imagem de referêÂªncia (o modelo declara: subject_image_0, subject_image_1, subject_image_2, subject_image_3, scene_image, style_image).",
+          "description": "Imagem de referência (o modelo declara: subject_image_0, subject_image_1, subject_image_2, subject_image_3, scene_image, style_image).",
           "accepted_type": "string",
           "item_type": null,
           "limits": {
