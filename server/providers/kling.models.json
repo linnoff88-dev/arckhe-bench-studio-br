@@ -70,7 +70,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Output resolution tier. 720p = std, 1080p = pro (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution tier. 720p = std, 1080p = pro (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p"
@@ -174,7 +174,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Quality tier. 720p=std, 1080p=pro. Tail image requires 1080p. (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Quality tier. 720p=std, 1080p=pro. Tail image requires 1080p. (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p"
@@ -242,7 +242,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Quality tier (member: up to 1080p). (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Quality tier (member: up to 1080p). (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p"
@@ -323,7 +323,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Quality tier. 720p=std, 1080p=pro. 4k for members. (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Quality tier. 720p=std, 1080p=pro. 4k for members. (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p",
@@ -427,7 +427,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Quality tier (member: up to 4k). (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Quality tier (member: up to 4k). (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p",
@@ -519,7 +519,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Output resolution tier. 720p, 1080p (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution tier. 720p, 1080p (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p"
@@ -630,7 +630,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Output resolution tier. 720p = std, 1080p = pro (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution tier. 720p = std, 1080p = pro (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p"
@@ -750,7 +750,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Quality tier. 720p=std, 1080p=pro. Tail image requires 1080p. (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Quality tier. 720p=std, 1080p=pro. Tail image requires 1080p. (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p"
@@ -844,7 +844,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Quality tier (member: up to 1080p). (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Quality tier (member: up to 1080p). (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p"
@@ -945,7 +945,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Quality tier. 720p=std, 1080p=pro. 4k for members. (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Quality tier. 720p=std, 1080p=pro. 4k for members. (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p",
@@ -1065,7 +1065,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Quality tier (member: up to 4k). (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Quality tier (member: up to 4k). (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p",
@@ -1174,7 +1174,7 @@
           "name": "resolution",
           "type": "string",
           "title": "Resolution",
-          "description": "Output resolution tier. 720p, 1080p (default do Bench forçado para 720p: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution tier. 720p, 1080p (default do Bench forçado para 720p: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "720p",
             "1080p"
@@ -1221,7 +1221,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output resolution. (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution. (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "0.5k",
             "1k",
@@ -1298,7 +1298,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output resolution. (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution. (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k",
@@ -1401,7 +1401,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output resolution tier (up to 4K). (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution tier (up to 4K). (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k",
@@ -1454,7 +1454,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output resolution (member: up to 4k). (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution (member: up to 4k). (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k",
@@ -1525,7 +1525,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output image resolution tier, e.g. 1k / 2k. (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output image resolution tier, e.g. 1k / 2k. (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k"
@@ -1594,7 +1594,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output image resolution, e.g. 1k / 2k (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output image resolution, e.g. 1k / 2k (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k"
@@ -1663,7 +1663,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output image resolution tier. (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output image resolution tier. (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k"
@@ -1752,7 +1752,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output resolution. max to 4k (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution. max to 4k (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "0.5k",
             "1k",
@@ -1849,7 +1849,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output resolution. (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution. (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k",
@@ -1972,7 +1972,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output resolution tier (up to 4K). (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution tier (up to 4K). (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k",
@@ -2045,7 +2045,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output resolution (member: up to 4k). (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output resolution (member: up to 4k). (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k",
@@ -2148,7 +2148,7 @@
           "name": "img_resolution",
           "type": "string",
           "title": "Img Resolution",
-          "description": "Output image resolution tier. (default do Bench forçado para 1k: resoluçêo alta multiplica o consumo de créditos; subir é decisêo explícita)",
+          "description": "Output image resolution tier. (default do Bench forçado para 1k: resolução alta multiplica o consumo de créditos; subir é decisão explícita)",
           "enum": [
             "1k",
             "2k"

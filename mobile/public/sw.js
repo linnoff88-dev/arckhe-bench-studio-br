@@ -31,7 +31,7 @@ self.addEventListener("fetch", (event) => {
     .some((prefixo) => url.pathname.startsWith(prefixo));
   if (event.request.method !== "GET" || dinamico || url.origin !== self.location.origin) return;
 
-  // Rede primeiro, cache como rede de segurança: assim uma versêo nova entra
+  // Rede primeiro, cache como rede de segurança: assim uma versão nova entra
   // sozinha e o app ainda abre offline.
   event.respondWith(
     fetch(event.request)
