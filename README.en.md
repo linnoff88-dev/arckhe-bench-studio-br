@@ -24,7 +24,7 @@ works this way lives in **[docs/ABOUT.md](docs/ABOUT.md)**; the internals are in
 
 ## 📖 User guide
 
-Complete guide in Portuguese (landing page + step-by-step): **https://inematds.github.io/bench-studio-br/guia/en/**
+Complete guide in Portuguese (landing page + step-by-step): **https://linnoff88-dev.github.io/arckhe-bench-studio-br/guia/en/**
 
 ![Bench Studio model catalog](docs/bench-studio-models.png)
 
@@ -171,7 +171,7 @@ npm run set-password        # the password comes BEFORE the port opens
 | [Kling](https://klingai.com) | 26 | plan credits | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | zero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | credits | `KIE_API_KEY` |
-| [inemaimg](https://github.com/inematds/inemaimg) | 2 | zero (your GPU) | a running local server |
+| [arckheimg](https://github.com/inematds/arckheimg) | 2 | zero (your GPU) | a running local server |
 
 Optional but worthwhile: a [Google AI Studio](https://aistudio.google.com/apikey)
 or [OpenRouter](https://openrouter.ai/keys) key for prompt refinement (without
@@ -602,7 +602,7 @@ need **one** of the five providers below; everything else is additive.
 | Start the studio, browse the catalog, use MCP | nothing beyond Node |
 | Generate images or video, cheapest useful setup | `AGNES_API_KEY` (free tier, English prompts only) |
 | Generate with the widest catalog | `FAL_KEY` (37 routes, billed in dollars) |
-| Generate on your own GPU | a running [inemaimg](https://github.com/inematds/inemaimg) at `ARCKHÉ AIIMG_URL` |
+| Generate on your own GPU | a running [arckheimg](https://github.com/inematds/arckheimg) at `ARCKHÉ AIIMG_URL` |
 | Have prompts refined and translated | `GOOGLE_API_KEY` **or** `OPENROUTER_API_KEY` |
 | Use Kling's own route | no key — `npm i -g @klingai/cli-global && kling login` |
 
@@ -1101,7 +1101,7 @@ This is a fork of **[promptadvisers/bench-studio-public](https://github.com/prom
 What this fork adds on top of upstream:
 
 - Four extra providers beyond fal — **Agnes AI** (zero cost), **kie.ai**,
-  **Kling** (official CLI / OAuth), and **inemaimg** (your own local GPU).
+  **Kling** (official CLI / OAuth), and **arckheimg** (your own local GPU).
 - An optional **studio password** (scrypt hash) and a LAN-exposure warning.
 - The **Config** screen: which keys are present, where each came from, and what
   it enables — without ever sending a secret to the browser.

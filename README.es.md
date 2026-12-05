@@ -24,7 +24,7 @@ internos están en **[docs/COMO-FUNCIONA.md](docs/COMO-FUNCIONA.md)**.
 
 ## 📖 Guía de uso
 
-Guía completa en portugués (landing + paso a paso): **https://inematds.github.io/bench-studio-br/guia/es/**
+Guía completa en portugués (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-bench-studio-br/guia/es/**
 
 ![Bench Studio model catalog](docs/bench-studio-models.png)
 
@@ -173,7 +173,7 @@ npm run set-password        # la contraseña va ANTES de abrir el puerto
 | [Kling](https://klingai.com) | 26 | créditos del plan | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | cero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | créditos | `KIE_API_KEY` |
-| [inemaimg](https://github.com/inematds/inemaimg) | 2 | cero (tu GPU) | un servidor local en ejecución |
+| [arckheimg](https://github.com/inematds/arckheimg) | 2 | cero (tu GPU) | un servidor local en ejecución |
 
 Opcional, pero vale la pena: una clave de [Google AI Studio](https://aistudio.google.com/apikey)
 o [OpenRouter](https://openrouter.ai/keys) para refinar prompts (sin una,
@@ -612,7 +612,7 @@ necesitas **uno** de estos cinco proveedores; todo lo demás es complementario.
 | Iniciar el estudio, explorar el catálogo y usar MCP | solo Node |
 | Generar imágenes o video con la configuración útil más económica | `AGNES_API_KEY` (nivel gratuito; solo prompts en inglés) |
 | Generar con el catálogo más amplio | `FAL_KEY` (37 rutas, facturación en dólares) |
-| Generar en tu propia GPU | un [inemaimg](https://github.com/inematds/inemaimg) activo en `ARCKHÉ AIIMG_URL` |
+| Generar en tu propia GPU | un [arckheimg](https://github.com/inematds/arckheimg) activo en `ARCKHÉ AIIMG_URL` |
 | Refinar y traducir prompts | `GOOGLE_API_KEY` **o** `OPENROUTER_API_KEY` |
 | Usar la ruta propia de Kling | ninguna clave: `npm i -g @klingai/cli-global && kling login` |
 
@@ -1125,7 +1125,7 @@ Este es un fork de **[promptadvisers/bench-studio-public](https://github.com/pro
 Este fork agrega lo siguiente al proyecto original:
 
 - Cuatro proveedores adicionales a fal: **Agnes AI** (costo cero), **kie.ai**,
-  **Kling** (CLI oficial / OAuth) e **inemaimg** (tu propia GPU local).
+  **Kling** (CLI oficial / OAuth) e **arckheimg** (tu propia GPU local).
 - Una **contraseña opcional para el estudio** (hash scrypt) y una advertencia
   sobre la exposición en la LAN.
 - La pantalla **Config**: qué claves están presentes, de dónde proviene cada una

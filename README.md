@@ -173,7 +173,7 @@ npm run set-password        # the password comes BEFORE the port opens
 | [Kling](https://klingai.com) | 26 | plan credits | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | zero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | credits | `KIE_API_KEY` |
-| [ARCKHÉimg](https://github.com/linnoff88-dev/arckhe-inemaimg) | 2 | zero (your GPU) | a running local server |
+| [ARCKHÉimg](https://github.com/linnoff88-dev/arckhe-arckheimg) | 2 | zero (your GPU) | a running local server |
 
 Optional but worth it: a [Google AI Studio](https://aistudio.google.com/apikey)
 or [OpenRouter](https://openrouter.ai/keys) key for prompt refinement (without
@@ -604,7 +604,7 @@ need **one** of the five providers below; everything else is additive.
 | Start the studio, browse the catalog, use MCP | nothing beyond Node |
 | Generate images or video, cheapest useful setup | `AGNES_API_KEY` (free tier, English prompts only) |
 | Generate with the widest catalog | `FAL_KEY` (37 routes, billed in dollars) |
-| Generate on your own GPU | a running [ARCKHÉimg](https://github.com/linnoff88-dev/arckhe-inemaimg) at `ARCKHÉIMG_URL` |
+| Generate on your own GPU | a running [ARCKHÉimg](https://github.com/linnoff88-dev/arckhe-arckheimg) at `ARCKHÉIMG_URL` |
 | Have prompts refined and translated | `GOOGLE_API_KEY` **or** `OPENROUTER_API_KEY` |
 | Use Kling's own route | no key — `npm i -g @klingai/cli-global && kling login` |
 
