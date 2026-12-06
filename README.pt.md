@@ -26,7 +26,7 @@ A local-first creative studio for images, videos, websites, designed PDFs, and A
 
 ## 📖 Guia de uso
 
-Guia completo em português (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-bench-studio-br/
+Guia completo em português (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-bench-studio-br/guia/
 
 ![Bench Studio model catalog](docs/bench-studio-models.png)
 
@@ -166,7 +166,7 @@ npm install
 npm run doctor          # Node, npm, git, deps, .env, ports, repo — all at once
 
 # 2. credentials file (.env is gitignored, so the clone has none)
-cp https://linnoff88-dev.github.io/arckhe-bench-studio-br/ .env
+cp https://linnoff88-dev.github.io/arckhe-bench-studio-br/guia/ .env
 #    fill in what you have — or leave it empty and use the Config screen later
 
 # 3. start
@@ -215,7 +215,7 @@ cd bench-studio-br
 ./instalar.sh
 
 # 3. credentials
-cp https://linnoff88-dev.github.io/arckhe-bench-studio-br/ .env      # fill in your keys; DELETE the lines you have no key
+cp https://linnoff88-dev.github.io/arckhe-bench-studio-br/guia/ .env      # fill in your keys; DELETE the lines you have no key
                           # for — a declared-but-empty key fails as "invalid
                           # credentials", which sends you hunting the wrong bug
 
@@ -448,7 +448,7 @@ itself when a model's declared inputs change. After restarting on a machine that
 
 Prompt refinement deserves a word: without any refiner your idea is sent raw, and Agnes rejects Portuguese outright. It is optional in the code and close to mandatory in practice.
 
-`https://linnoff88-dev.github.io/arckhe-bench-studio-br/` documents all 17 variables — what each unlocks, how it bills and
+`https://linnoff88-dev.github.io/arckhe-bench-studio-br/guia/ documents all 17 variables — what each unlocks, how it bills and
 where to create it. It is the reference; this table is only the shortest path.
 
 ### Three ways to set a key, one order of precedence
@@ -459,7 +459,7 @@ exported in your shell   >   .env in the project   >   ~/.env
 
 That order is why the Config screen warns about *shadowed* values: writing a key to `.env` that your shell already exports changes nothing until you restart without the export. A save that silently does nothing is worse than a refusal.
 
-1. **The Config screen** (button, top right) — shows every variable, whether it is present, where the value came from and its last 4 characters, tests each provider, and writes `.env` for you with `600` permissions. It never displays a value, and it only accepts writes from the machine running the studio. 2. **`.env` in the project** — `cp https://linnoff88-dev.github.io/arckhe-bench-studio-br/ .env`, then edit.
+1. **The Config screen** (button, top right) — shows every variable, whether it is present, where the value came from and its last 4 characters, tests each provider, and writes `.env` for you with `600` permissions. It never displays a value, and it only accepts writes from the machine running the studio. 2. **`.env` in the project** — `cp https://linnoff88-dev.github.io/arckhe-bench-studio-br/guia/ .env`, then edit.
 This is the file the Config screen writes and the one `remote.sh` touches. 3. **Exported in the shell** — useful for a one-off run or when a secret manager injects it:
    ```bash
    FAL_KEY=... npm run dev
@@ -718,7 +718,7 @@ this, make the proxy send `X-Forwarded-For`: the machine-only rule below depends
 | [`docs/KIE-MODELOS.md`](docs/KIE-MODELOS.md) | Levantamento do catálogo do kie.ai (169 modelos): ids reais da API, entradas de cada um, quais têm quadro inicial e final, e por que só quatro estão registrados |
 | [`docs/HISTORICO.md`](docs/HISTORICO.md) | Everything built on top of the original kit, and every bug found — separating the ones that were already there from the ones introduced along the way |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version by version |
-| [`https://linnoff88-dev.github.io/arckhe-bench-studio-br/`](https://linnoff88-dev.github.io/arckhe-bench-studio-br/) | All 16 settings, what each unlocks, and where to get the key |
+| [`https://linnoff88-dev.github.io/arckhe-bench-studio-br/guia/](https://linnoff88-dev.github.io/arckhe-bench-studio-br/guia/) | All 16 settings, what each unlocks, and where to get the key |
 | [`SECURITY.md`](SECURITY.md) | Threat model and reporting |
 
 ## Useful commands
