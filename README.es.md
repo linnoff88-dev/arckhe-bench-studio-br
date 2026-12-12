@@ -94,7 +94,7 @@ que se abre pero no responde a nada.
 
 ```bash
 # 1. obtener el código
-git clone https://github.com/inematds/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-br.git
 cd bench-studio-br
 
 # 2. instalar — comprueba Node, instala dependencias, crea .env y ejecuta el doctor
@@ -173,7 +173,7 @@ npm run set-password        # la contraseña va ANTES de abrir el puerto
 | [Kling](https://klingai.com) | 26 | créditos del plan | `npm i -g @klingai/cli-global && kling login` |
 | [Agnes AI](https://apihub.agnes-ai.com) | 4 | cero | `AGNES_API_KEY` |
 | [kie.ai](https://kie.ai/api-key) | 4 | créditos | `KIE_API_KEY` |
-| [arckheimg](https://github.com/inematds/arckheimg) | 2 | cero (tu GPU) | un servidor local en ejecución |
+| [arckheimg](https://github.com/linnoff88-dev/arckheimg) | 2 | cero (tu GPU) | un servidor local en ejecución |
 
 Opcional, pero vale la pena: una clave de [Google AI Studio](https://aistudio.google.com/apikey)
 o [OpenRouter](https://openrouter.ai/keys) para refinar prompts (sin una,
@@ -202,7 +202,7 @@ ambos puertos responden solo en `127.0.0.1`.
 node -v
 
 # 1. código y dependencias (el clon NO incluye node_modules)
-git clone https://github.com/inematds/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-br.git
 cd bench-studio-br
 npm install
 npm run doctor          # Node, npm, git, dependencias, .env, puertos, repo — todo de una vez
@@ -257,7 +257,7 @@ node -v && npm -v
 #    (después lee la nota sobre PATH de systemd en "Mantenerlo en ejecución")
 
 # 1. código y dependencias
-git clone https://github.com/inematds/bench-studio-br.git
+git clone https://github.com/linnoff88-dev/arckhe-bench-studio-br.git
 cd bench-studio-br
 
 # 2. instalar y comprobar todos los requisitos — se detiene ante cualquier problema
@@ -612,7 +612,7 @@ necesitas **uno** de estos cinco proveedores; todo lo demás es complementario.
 | Iniciar el estudio, explorar el catálogo y usar MCP | solo Node |
 | Generar imágenes o video con la configuración útil más económica | `AGNES_API_KEY` (nivel gratuito; solo prompts en inglés) |
 | Generar con el catálogo más amplio | `FAL_KEY` (37 rutas, facturación en dólares) |
-| Generar en tu propia GPU | un [arckheimg](https://github.com/inematds/arckheimg) activo en `ARCKHÉ AIIMG_URL` |
+| Generar en tu propia GPU | un [arckheimg](https://github.com/linnoff88-dev/arckheimg) activo en `ARCKHÉ AIIMG_URL` |
 | Refinar y traducir prompts | `GOOGLE_API_KEY` **o** `OPENROUTER_API_KEY` |
 | Usar la ruta propia de Kling | ninguna clave: `npm i -g @klingai/cli-global && kling login` |
 
