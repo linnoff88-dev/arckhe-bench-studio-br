@@ -441,7 +441,7 @@ export default {
       FAL_KEY: "37 modelos (FLUX, Veo, Kling, Seedance, Hailuo, Wan, LTX, Grok). Cobrado em dólar.",
       AGNES_API_KEY: "4 modelos de imagem e vídeo a custo zero. Exige prompt em inglês.",
       KIE_API_KEY: "4 modelos cobrados em crédito (Z-Image, Veo 3 fast).",
-      ARCKHÉ AIIMG_URL: "2 modelos locais na sua própria GPU (FLUX.2, Qwen-Edit). Custo zero.",
+      "ARCKHÉIMG_URL": "2 modelos locais na sua própria GPU (FLUX.2, Qwen-Edit). Custo zero.",
       OLLAMA_URL: "Motor local do construtor de sites e documentos. Precisa de GPU.",
       GOOGLE_API_KEY: "Primeiro elo do reescritor de prompt (gemini-3-flash-preview).",
       OPENROUTER_API_KEY: "Segundo elo do reescritor, e também um motor de modelo para o construtor.",

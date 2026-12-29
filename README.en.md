@@ -602,7 +602,7 @@ need **one** of the five providers below; everything else is additive.
 | Start the studio, browse the catalog, use MCP | nothing beyond Node |
 | Generate images or video, cheapest useful setup | `AGNES_API_KEY` (free tier, English prompts only) |
 | Generate with the widest catalog | `FAL_KEY` (37 routes, billed in dollars) |
-| Generate on your own GPU | a running [arckheimg](https://github.com/linnoff88-dev/arckheimg) at `ARCKHÉ AIIMG_URL` |
+| Generate on your own GPU | a running [arckheimg](https://github.com/linnoff88-dev/arckheimg) at `ARCKHÉIMG_URL` |
 | Have prompts refined and translated | `GOOGLE_API_KEY` **or** `OPENROUTER_API_KEY` |
 | Use Kling's own route | no key — `npm i -g @klingai/cli-global && kling login` |
 

@@ -612,7 +612,7 @@ necesitas **uno** de estos cinco proveedores; todo lo demás es complementario.
 | Iniciar el estudio, explorar el catálogo y usar MCP | solo Node |
 | Generar imágenes o video con la configuración útil más económica | `AGNES_API_KEY` (nivel gratuito; solo prompts en inglés) |
 | Generar con el catálogo más amplio | `FAL_KEY` (37 rutas, facturación en dólares) |
-| Generar en tu propia GPU | un [arckheimg](https://github.com/linnoff88-dev/arckheimg) activo en `ARCKHÉ AIIMG_URL` |
+| Generar en tu propia GPU | un [arckheimg](https://github.com/linnoff88-dev/arckheimg) activo en `ARCKHÉIMG_URL` |
 | Refinar y traducir prompts | `GOOGLE_API_KEY` **o** `OPENROUTER_API_KEY` |
 | Usar la ruta propia de Kling | ninguna clave: `npm i -g @klingai/cli-global && kling login` |
 
